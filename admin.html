@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#151512">
+<title>پنل مدیریت | آیرون‌کلد</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--yellow:#f6c900;--dark:#151512;--paper:#f4f3ee;--ink:#20201d;--muted:#77766f;--line:#e4e2d9;--red:#b64035}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.8}button,input,select{font:inherit}a{color:inherit;text-decoration:none}.container{width:min(760px,calc(100% - 28px));margin:auto}
+header{background:var(--dark);color:#fff;border-bottom:3px solid var(--yellow)}.head{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:19px;font-weight:900;display:flex;align-items:center;gap:10px}.mark{width:39px;height:39px;background:var(--yellow);color:#111;display:grid;place-items:center;font-size:23px;clip-path:polygon(0 0,100% 0,100% 78%,78% 100%,0 100%)}.back{border:1px solid #ffffff30;border-radius:9px;padding:8px 12px;font-size:11px;font-weight:800}
+main{padding:34px 0 60px}.eyebrow{font-size:10px;color:#8a7100;font-weight:900}.intro h1{font-size:clamp(28px,6vw,40px);margin:4px 0;line-height:1.4}.intro p{font-size:12px;color:var(--muted);margin:0 0 22px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 15px 40px #17170f0b}.panel h2{font-size:18px;margin:0 0 16px}.field{display:grid;gap:6px;margin-bottom:15px}.field label{font-size:11px;font-weight:900}.field input,.field select{width:100%;min-height:48px;border:1px solid #dcd9ce;border-radius:11px;background:#fbfaf7;padding:10px 13px;font-size:13px;outline:0}.field input:focus,.field select:focus{border-color:#b99a0b;box-shadow:0 0 0 3px #f6c90025}.submit{width:100%;border:0;border-radius:11px;background:var(--yellow);color:#171711;padding:13px;font-weight:900;font-size:13px}.submit:active{transform:scale(.99)}
+.notice{margin-top:13px;padding:11px 13px;background:#fff8d8;border:1px solid #f0df91;border-radius:10px;color:#665400;font-size:10px;line-height:1.9}
+.list-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:27px 0 12px}.list-head h2{font-size:17px;margin:0}.count{font-size:10px;color:var(--muted)}.items{display:grid;gap:9px}.item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:12px}.item strong{display:block;font-size:12px}.item small{font-size:10px;color:var(--muted)}.delete{border:1px solid #e8c9c5;background:#fff7f6;color:var(--red);border-radius:8px;padding:7px 10px;font-size:10px;font-weight:900}.empty{padding:20px;text-align:center;background:#fff;border:1px dashed #d8d2bd;border-radius:12px;color:var(--muted);font-size:11px}
+.toast{position:fixed;bottom:20px;right:50%;transform:translate(50%,15px);opacity:0;pointer-events:none;background:#171713;color:#fff;padding:11px 16px;border-radius:10px;font-size:11px;transition:.25s;max-width:calc(100% - 24px);text-align:center}.toast.show{opacity:1;transform:translate(50%,0)}
+@media(max-width:480px){.head{min-height:62px}.brand{font-size:16px}.mark{width:35px;height:35px}.back{font-size:10px;padding:7px 9px}.panel{padding:16px}.item{padding:10px}.intro p{font-size:11px}}
+</style>
+</head>
+<body>
+<header><div class="container head"><a class="brand" href="index.html"><span class="mark">⚒</span>آیرون‌کلد <small style="font-size:9px;color:#f6c900">/ مدیریت</small></a><a class="back" href="index.html">← بازگشت به فروشگاه</a></div></header>
+<main class="container">
+<section class="intro"><span class="eyebrow">IRONCLAD / ADMINISTRATION</span><h1>پنل مدیریت فروشگاه</h1><p>محصول جدید ثبت کن و فهرست محصولاتی را که از این پنل اضافه کرده‌ای مدیریت کن.</p></section>
+<section class="panel">
+<h2>＋ افزودن محصول جدید</h2>
+<form id="productForm">
+<div class="field"><label for="productName">نام محصول</label><input id="productName" name="name" type="text" maxlength="90" placeholder="مثلاً دریل شارژی صنعتی" required></div>
+<div class="field"><label for="productPrice">قیمت (تومان)</label><input id="productPrice" name="price" type="number" min="1" max="999999999999" step="1" inputmode="numeric" placeholder="مثلاً ۲۵۰۰۰۰۰" required></div>
+<div class="field"><label for="productCategory">دسته‌بندی</label><select id="productCategory" name="category"><option value="ایمنی">ایمنی و حفاظت</option><option value="نگهداری">لوازم نگهداری</option><option value="اندازه‌گیری">ابزار اندازه‌گیری</option><option value="کارگاهی" selected>تجهیزات کارگاهی</option></select></div>
+<button class="submit" type="submit">افزودن محصول به فروشگاه</button>
+</form>
+<div class="notice">این پنل نسخه‌ی آزمایشی است. اطلاعات در حافظه همین مرورگر ذخیره می‌شود؛ برای نمایش محصول به همه کاربران، به بک‌اند و پایگاه داده نیاز است.</div>
+</section>
+<div class="list-head"><h2>محصولات افزوده‌شده</h2><span class="count" id="productCount">۰ محصول</span></div>
+<section class="items" id="productList"></section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(()=>{
+const key="ironclad-admin-products",form=document.querySelector("#productForm"),list=document.querySelector("#productList"),count=document.querySelector("#productCount"),toast=document.querySelector("#toast");
+const fa=n=>Number(n).toLocaleString("fa-IR"),money=n=>fa(n)+" تومان";
+let products=[];try{const saved=JSON.parse(localStorage.getItem(key)||"[]");if(Array.isArray(saved))products=saved}catch(e){}
+let timer;function say(message){toast.textContent=message;toast.classList.add("show");clearTimeout(timer);timer=setTimeout(()=>toast.classList.remove("show"),2300)}
+function save(){try{localStorage.setItem(key,JSON.stringify(products));return true}catch(e){say("فضای ذخیره‌سازی مرورگر در دسترس نیست.");return false}}
+function render(){count.textContent=fa(products.length)+" محصول";list.replaceChildren();if(!products.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="هنوز محصولی از این پنل اضافه نکرده‌ای.";list.append(empty);return}products.forEach((p,index)=>{const row=document.createElement("article");row.className="item";const details=document.createElement("div");const name=document.createElement("strong");name.textContent=p.name;const meta=document.createElement("small");meta.textContent=money(p.price)+" · "+({"ایمنی":"ایمنی و حفاظت","نگهداری":"لوازم نگهداری","اندازه‌گیری":"ابزار اندازه‌گیری","کارگاهی":"تجهیزات کارگاهی"}[p.category]||"");details.append(name,meta);const remove=document.createElement("button");remove.className="delete";remove.type="button";remove.textContent="حذف";remove.addEventListener("click",()=>{products.splice(index,1);if(save()){render();say("محصول حذف شد.")}});row.append(details,remove);list.append(row)})}
+form.addEventListener("submit",e=>{e.preventDefault();const name=form.elements.name.value.trim(),price=Number(form.elements.price.value),category=form.elements.category.value;if(!name||!Number.isSafeInteger(price)||price<1){say("نام و قیمت معتبر وارد کن.");return}if(products.some(p=>p.name.trim().toLocaleLowerCase("fa")==name.toLocaleLowerCase("fa"))){say("محصولی با این نام قبلاً ثبت شده است.");return}products.push({name,price,category,symbol:"🛠️"});if(save()){form.reset();render();say("محصول با موفقیت به فروشگاه اضافه شد.")}});
+render();
+})();
+</script>
+</body>
+</html>
