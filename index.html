@@ -80,7 +80,7 @@ img{display:block;max-width:100%}
 .category-card span{font-size:10px;color:#c2c1b9}
 .product-section{background:#fff}
 .product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.product-card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;min-width:0;transition:transform .42s cubic-bezier(.22,.7,.25,1),box-shadow .42s ease,border-color .42s ease}
+.product-card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;min-width:0;transition:transform .68s cubic-bezier(.2,.75,.2,1),box-shadow .68s ease,border-color .68s ease}
 .product-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#d4cda9}
 /* نمایش فشرده‌تر نتایج جست‌وجو */
 .product-grid.search-results .product-visual{height:132px}
@@ -126,10 +126,10 @@ img{display:block;max-width:100%}
 .brand-tab{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:#5e5c55;border-radius:10px;padding:10px 20px;font-size:12px;font-weight:900;transition:.2s}
 .brand-tab:hover,.brand-tab.active{background:#171713;color:var(--yellow);border-color:#171713}
 .brand-panel{display:none}
-.brand-panel.active{display:block;animation:brandFade .42s cubic-bezier(.22,.7,.25,1)}
+.brand-panel.active{display:block;animation:brandFade .7s cubic-bezier(.2,.75,.2,1)}
 @keyframes brandFade{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 .brand-products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.brand-product{display:grid;grid-template-columns:190px minmax(0,1fr);align-items:center;gap:17px;padding:13px;border:1px solid var(--line);border-radius:16px;background:#fff;min-width:0;transition:transform .4s cubic-bezier(.22,.7,.25,1),box-shadow .4s ease,border-color .4s ease}
+.brand-product{display:grid;grid-template-columns:190px minmax(0,1fr);align-items:center;gap:17px;padding:13px;border:1px solid var(--line);border-radius:16px;background:#fff;min-width:0;transition:transform .65s cubic-bezier(.2,.75,.2,1),box-shadow .65s ease,border-color .65s ease}
 .brand-product:hover{border-color:#d0b32b;box-shadow:var(--shadow);transform:translateY(-2px)}
 .brand-product-image{height:170px;border-radius:12px;background:#f2f1eb;display:grid;place-items:center;overflow:hidden;padding:10px}
 .brand-product-image img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
@@ -162,9 +162,9 @@ img{display:block;max-width:100%}
 .footer-brand{color:#fff;font-size:19px;font-weight:900}
 .footer-bottom{border-top:1px solid #ffffff1c;padding-top:15px;display:flex;justify-content:space-between;gap:10px;font-size:10px;color:#77766f}
 .mobile-bottom{display:none}
-.overlay{position:fixed;inset:0;background:#0009;z-index:50;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s ease}
+.overlay{position:fixed;inset:0;background:#0009;z-index:50;opacity:0;visibility:hidden;transition:opacity .55s ease,visibility .55s ease}
 .overlay.show{opacity:1;visibility:visible}
-.drawer{position:fixed;z-index:51;inset:0 0 0 auto;width:min(410px,92vw);background:#f8f7f2;transform:translateX(105%);transition:transform .4s cubic-bezier(.22,.7,.25,1);display:flex;flex-direction:column;box-shadow:-15px 0 40px #0002}
+.drawer{position:fixed;z-index:51;inset:0 0 0 auto;width:min(410px,92vw);background:#f8f7f2;transform:translateX(105%);transition:transform .62s cubic-bezier(.2,.75,.2,1);display:flex;flex-direction:column;box-shadow:-15px 0 40px #0002}
 .drawer.show{transform:translateX(0)}
 .drawer-head{padding:18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
 .drawer-head strong{font-size:17px}
@@ -180,21 +180,31 @@ img{display:block;max-width:100%}
 .drawer-foot{padding:18px;border-top:1px solid var(--line);background:#fff}
 .total-line{display:flex;justify-content:space-between;font-size:13px;font-weight:900;margin-bottom:12px}
 .drawer-foot .btn{width:100%}
-.search-panel{position:fixed;z-index:52;inset:0;background:#11110ff5;display:none;padding:20px}
-.search-panel.show{display:block}
-.search-inner{width:min(680px,100%);margin:10vh auto}
-.search-top{display:flex;justify-content:space-between;align-items:center;color:#fff;margin-bottom:18px}
-.search-top strong{font-size:18px}
+.search-panel{position:fixed;z-index:52;top:76px;right:0;left:0;display:none;padding:10px 18px;pointer-events:none}
+.search-panel.show{display:block;animation:searchDrop .65s cubic-bezier(.2,.75,.2,1) both}
+.search-inner{pointer-events:auto;width:min(680px,100%);margin:0 auto;padding:15px;background:#171713;border:1px solid #ffffff20;border-radius:16px;box-shadow:0 18px 48px #0005}
+.search-top{display:flex;justify-content:space-between;align-items:center;color:#fff;margin-bottom:12px}
+.search-top strong{font-size:15px}
 .search-field{display:flex;gap:8px}
-.search-field input{flex:1;min-width:0;padding:15px;border:1px solid #ffffff30;background:#ffffff12;color:#fff;border-radius:10px;outline:0}
-.search-field button{background:var(--yellow);border:0;border-radius:10px;padding-inline:18px;font-weight:900}
-.toast{position:fixed;z-index:80;bottom:22px;right:50%;transform:translate(50%,20px);background:#171713;color:#fff;padding:11px 17px;border-radius:12px;font-size:12px;opacity:0;pointer-events:none;transition:opacity .35s ease,transform .35s cubic-bezier(.22,.7,.25,1);box-shadow:var(--shadow);max-width:calc(100% - 30px);text-align:center}
+.search-field input{flex:1;min-width:0;padding:11px 13px;border:1px solid #ffffff30;background:#ffffff12;color:#fff;border-radius:10px;outline:0;font-size:13px}
+.search-field input:focus{border-color:var(--yellow);box-shadow:0 0 0 3px #f6c90020}
+.search-field button{background:var(--yellow);border:0;border-radius:10px;padding-inline:16px;font-weight:900;font-size:11px}
+.search-suggestions{display:grid;gap:6px;margin-top:10px;max-height:min(42vh,300px);overflow:auto}
+.search-hint,.search-empty{display:block;color:#aaa99f;font-size:11px;padding:8px 4px}
+.search-suggestion{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:10px 12px;border:1px solid #ffffff12;border-radius:9px;background:#ffffff08;color:#fff;text-align:right;font:inherit;cursor:pointer;transition:background .55s ease,border-color .55s ease,transform .55s ease}
+.search-suggestion:hover,.search-suggestion:focus{background:#f6c90018;border-color:#f6c90080;transform:translateX(-2px);outline:0}
+.search-suggestion small{color:#c6b45e;font-size:10px;white-space:nowrap}
+@keyframes searchDrop{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:translateY(0)}}
+.product-card.search-focus{animation:searchFocus 1.5s ease}
+@keyframes searchFocus{0%,100%{border-color:var(--line);box-shadow:none}35%,70%{border-color:var(--yellow);box-shadow:0 0 0 4px #f6c90025}}
+.toast{position:fixed;z-index:80;bottom:22px;right:50%;transform:translate(50%,20px);background:#171713;color:#fff;padding:11px 17px;border-radius:12px;font-size:12px;opacity:0;pointer-events:none;transition:opacity .55s ease,transform .55s cubic-bezier(.2,.75,.2,1);box-shadow:var(--shadow);max-width:calc(100% - 30px);text-align:center}
 .toast.show{opacity:1;transform:translate(50%,0)}
 .mobile-nav{display:none}
 @media(max-width:900px){
  .nav{gap:13px;font-size:11px}.header-inner{gap:12px}.brand-name{font-size:18px}.hero{min-height:490px}.hero-art{left:-7%;width:48vw;opacity:.65}.category-grid,.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:640px){
+ .search-panel{top:64px;padding:8px 10px}.search-inner{padding:12px;border-radius:13px}.search-field input{font-size:12px;padding:10px}.search-suggestions{max-height:38vh}
  .container{width:calc(100% - 28px)}
  .announcement{font-size:10px;padding:7px 8px}
  .topbar{display:none}
@@ -298,7 +308,7 @@ img{display:block;max-width:100%}
 
 /* کارت محصول سه‌بعدی */
 .product-card{perspective:1200px;cursor:pointer}
-.product-card-inner{position:relative;height:100%;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.22,.72,.2,1)}
+.product-card-inner{position:relative;height:100%;transform-style:preserve-3d;transition:transform 1.15s cubic-bezier(.2,.72,.2,1)}
 .product-card.is-flipped .product-card-inner{transform:rotateY(180deg)}
 .product-card-front{height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .product-card-back{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:17px;background:linear-gradient(145deg,#22221d,#11110f);color:#fff;border:1px solid #49452d;border-radius:inherit;transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:auto}
@@ -419,7 +429,7 @@ img{display:block;max-width:100%}
 <div class="overlay" id="overlay"></div>
 <aside class="drawer" id="cartDrawer" aria-label="سبد خرید"><div class="drawer-head"><strong>سبد خرید شما</strong><button class="close-btn" id="cartClose" aria-label="بستن">×</button></div><div class="drawer-body" id="cartItems"><div class="cart-empty"><span>🛒</span>سبد خریدت هنوز خالی است.<br>از بین محصولات، انتخابت را انجام بده.</div></div><div class="drawer-foot"><div class="total-line"><span>جمع کل</span><span id="cartTotal">۰ تومان</span></div><button class="btn" id="checkoutDemo">ادامه فرایند خرید</button></div></aside>
 <div class="mobile-nav" id="mobileNav"><div class="mobile-nav-head"><strong>منوی فروشگاه</strong><button class="close-btn" id="menuClose" aria-label="بستن منو">×</button></div><a href="#خانه">صفحه اصلی</a><a href="#دسته‌بندی‌ها">دسته‌بندی کالاها</a><a href="#پرفروش‌ها">محصولات پرفروش</a><a href="#درباره">درباره ما</a><a href="#تماس">تماس با ما</a><div class="nav-note">ابزار برای کار واقعی<br>پیش‌نمایش طراحی فروشگاه آیرون‌کلد</div></div>
-<div class="search-panel" id="searchPanel"><div class="search-inner"><div class="search-top"><strong>جست‌وجو در فروشگاه</strong><button class="close-btn" id="searchClose">×</button></div><form class="search-field" id="searchForm"><input id="searchInput" type="search" placeholder="نام محصول یا دسته‌بندی را بنویس..." aria-label="عبارت جست‌وجو"><button type="submit">جست‌وجو</button></form></div></div>
+<div class="search-panel" id="searchPanel"><div class="search-inner"><div class="search-top"><strong>جست‌وجوی سریع</strong><button class="close-btn" id="searchClose" aria-label="بستن جست‌وجو">×</button></div><form class="search-field" id="searchForm"><input id="searchInput" type="search" autocomplete="off" placeholder="نام محصول یا دسته‌بندی..." aria-label="عبارت جست‌وجو"><button type="submit">نمایش</button></form><div class="search-suggestions" id="searchSuggestions" aria-live="polite"><span class="search-hint">برای دیدن پیشنهادها شروع به تایپ کن.</span></div></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 (function(){
@@ -434,8 +444,8 @@ img{display:block;max-width:100%}
  function closeLayers(){overlay.classList.remove("show");drawer.classList.remove("show");mobileNav.classList.remove("show");document.body.classList.remove("lock")}
  function openDrawer(){closeSearch();closeLayers();overlay.classList.add("show");drawer.classList.add("show");document.body.classList.add("lock")}
  function openMenu(){closeLayers();overlay.classList.add("show");mobileNav.classList.add("show");document.body.classList.add("lock")}
- function openSearch(){closeLayers();searchPanel.classList.add("show");document.body.classList.add("lock");setTimeout(()=>$("#searchInput").focus(),80)}
- function closeSearch(){searchPanel.classList.remove("show");if(!drawer.classList.contains("show")&&!mobileNav.classList.contains("show"))document.body.classList.remove("lock")}
+ function openSearch(){closeLayers();searchPanel.classList.add("show");setTimeout(()=>$("#searchInput").focus(),100)}
+ function closeSearch(){searchPanel.classList.remove("show")}
  function updateCart(){
   const count=cart.reduce((n,x)=>n+x.qty,0),total=cart.reduce((n,x)=>n+x.price*x.qty,0);
   $("#cartCount").textContent=fa(count);$("#cartTotal").textContent=money(total);
@@ -462,9 +472,15 @@ img{display:block;max-width:100%}
  $("#cartOpen").addEventListener("click",openDrawer);$("#mobileCart").addEventListener("click",openDrawer);$("#cartClose").addEventListener("click",closeLayers);
  $("#menuOpen").addEventListener("click",openMenu);$("#menuClose").addEventListener("click",closeLayers);
  $("#searchOpen").addEventListener("click",openSearch);$("#mobileSearch").addEventListener("click",openSearch);$("#searchClose").addEventListener("click",closeSearch);
- overlay.addEventListener("click",closeLayers);searchPanel.addEventListener("click",e=>{if(e.target===searchPanel)closeSearch()});
+ overlay.addEventListener("click",closeLayers);
  mobileNav.querySelectorAll("a").forEach(a=>a.addEventListener("click",closeLayers));
- $("#searchForm").addEventListener("submit",e=>{e.preventDefault();const q=$("#searchInput").value.trim();closeSearch();if(!q){say("عبارت موردنظر را وارد کن.");return}const count=filterProducts(c=>(c.dataset.name+" "+c.dataset.category+" "+c.textContent).includes(q),true);say(count?fa(count)+" محصول پیدا شد.":"محصولی با این عبارت پیدا نشد.")});
+ const searchInput=$("#searchInput"),suggestions=$("#searchSuggestions");
+ const normalizeSearch=value=>value.toLocaleLowerCase("fa-IR").replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/\s+/g," ").trim();
+ function getSearchMatches(query){const q=normalizeSearch(query);if(!q)return[];return $(".product-card").map(card=>({card,name:card.dataset.name||"",category:card.dataset.category||"",title:card.querySelector(".product-title")?.textContent||""})).filter(item=>{const fields=[item.name,item.title,item.category].map(normalizeSearch);return fields.some(value=>value.startsWith(q)||value.split(" ").some(word=>word.startsWith(q))) }).slice(0,8)}
+ function renderSuggestions(){const q=searchInput.value.trim();suggestions.innerHTML="";if(!q){suggestions.innerHTML='<span class="search-hint">برای دیدن پیشنهادها شروع به تایپ کن.</span>';return}const matches=getSearchMatches(q);if(!matches.length){suggestions.innerHTML='<span class="search-empty">محصولی که با «'+q.replace(/[&<>"]/g,"") +'» شروع شود پیدا نشد.</span>';return}matches.forEach(item=>{const button=document.createElement("button");button.type="button";button.className="search-suggestion";const name=document.createElement("span");name.textContent=item.title||item.name;const meta=document.createElement("small");meta.textContent=item.category;button.append(name,meta);button.addEventListener("click",()=>selectSearchResult(item.card));suggestions.appendChild(button)})}
+ function selectSearchResult(card){closeSearch();card.scrollIntoView({behavior:"smooth",block:"center"});card.classList.remove("search-focus");void card.offsetWidth;card.classList.add("search-focus");setTimeout(()=>card.classList.remove("search-focus"),1600)}
+ searchInput.addEventListener("input",renderSuggestions);
+ $("#searchForm").addEventListener("submit",e=>{e.preventDefault();const first=getSearchMatches(searchInput.value)[0];if(first)selectSearchResult(first.card);else say("محصولی با این عبارت پیدا نشد.")});
  $("#checkoutDemo").addEventListener("click",()=>say(cart.length?"این نسخه پیش‌نمایش است؛ پرداخت و ثبت سفارش واقعی فعال نیست.":"سبد خرید خالی است."));
  $("#newsletterForm").addEventListener("submit",e=>{e.preventDefault();say("در نسخه‌ی نمایشی، عضویت ثبت نمی‌شود.");e.target.reset()});
  document.querySelectorAll('a[href="#پرفروش‌ها"]:not(.category-card)').forEach(a=>a.addEventListener("click",()=>{setTimeout(()=>filterProducts(()=>true,false),0)}));
