@@ -1,28 +1,40 @@
-# IRONCLAD Supply — Industrial E-Commerce Demo
+# آیرون‌کلد | فروشگاه نمایشی تجهیزات صنعتی
 
-A responsive, frontend-only industrial equipment storefront built with HTML, CSS and vanilla JavaScript. No build step, backend, database, paid API or payment gateway is required.
+یک فروشگاه اینترنتی نمایشی و کاملاً فرانت‌اند با HTML، CSS و JavaScript خالص. رابط کاربری فارسی و راست‌چین است و برای اجرا به بک‌اند، پایگاه داده، درگاه پرداخت یا فرایند Build نیاز ندارد.
 
-## Run locally
-Open `index.html` in a browser, or serve this folder with any static file server.
+## اجرای محلی
+فایل `index.html` را در مرورگر باز کنید یا پوشه پروژه را با هر وب‌سرور استاتیک محلی اجرا کنید.
 
-## Deploy to GitHub Pages
-1. Push the repository to GitHub.
-2. Open **Settings → Pages**.
-3. Under **Build and deployment**, choose **GitHub Actions**.
-4. The included workflow publishes the static site automatically after pushes to `main`.
-5. Your site will be available at `https://<username>.github.io/<repository>/`.
+## انتشار روی GitHub Pages
+1. تغییرات را روی شاخه `main` قرار دهید.
+2. در مخزن به **Settings → Pages** بروید.
+3. در بخش **Build and deployment** گزینه **GitHub Actions** را انتخاب کنید.
+4. Workflow موجود پس از هر Push به شاخه `main` سایت را منتشر می‌کند.
+5. نشانی سایت:
+   `https://kevinonil.github.io/Erfan-test/`
 
-The site uses hash-based routes, so direct navigation and refreshes work on GitHub Pages project subpaths.
+مسیرها با Hash Routing پیاده‌سازی شده‌اند تا روی زیردایرکتوری GitHub Pages نیز کار کنند.
 
-## Included functionality
-- 24 sample products across 9 categories and multiple brands.
-- Product details, search, category/brand filters, price range and sorting.
-- Responsive grid/list catalog display.
-- Persistent cart and wishlist via localStorage.
-- Quantity controls, shipping estimate and order summary.
-- Simulated checkout and confirmation (no payment details collected).
-- Contact form validation, FAQ accordions and demo order tracking.
-- Responsive mobile navigation and toast feedback.
+## امکانات
+- ۲۴ محصول نمونه در ۸ گروه کالایی
+- جست‌وجو، فیلتر دسته‌بندی و برند، محدودیت قیمت و مرتب‌سازی
+- نمایش شبکه‌ای و فهرستی محصولات
+- صفحه جزئیات محصول، محصولات مرتبط و بازدیدهای اخیر
+- سبد خرید و علاقه‌مندی‌ها با ذخیره‌سازی در مرورگر
+- محاسبه تخفیف، هزینه ارسال و جمع سفارش
+- فرایند ثبت سفارش و پیگیری کاملاً نمایشی
+- فرم تماس، پرسش‌های متداول، پیام‌های بازخورد و منوی موبایل
+- رابط فارسی، راست‌چین و واکنش‌گرا
 
-## Demo notes
-Product prices, reviews, brand references, testimonials, tracking and order confirmations are illustrative. Cart, wishlist and recently viewed data are stored only in the visitor's browser. Contact and newsletter-style interactions do not transmit data. Product photography is loaded from Unsplash and requires an internet connection.
+## تصاویر و فونت
+تصاویر نمونه از صفحات فارسی StockCake انتخاب شده‌اند و فایل‌ها از CDN همان سرویس بارگذاری می‌شوند. در صورت در دسترس نبودن تصویر، تصویر جایگزین داخلی SVG نمایش داده می‌شود تا کارت‌ها با آیکون تصویر شکسته باقی نمانند. منابع:
+- [مجموعه ابزار صنعتی](https://stockcake.com/fa/i/%D9%85%D8%AC%D9%85%D9%88%D8%B9%D9%87-%D8%A7%D8%A8%D8%B2%D8%A7%D8%B1-%D8%B5%D9%86%D8%B9%D8%AA%DB%8C_1535913_1173216)
+- [تجهیزات ایمنی صنعتی](https://stockcake.com/fa/i/industrial-safety-gear_589943_927136)
+- [فضای کار ابزار منظم](https://stockcake.com/fa/i/organized-tool-workspace_470528_560960)
+- [تجهیزات تست دقیق](https://stockcake.com/fa/i/%D8%AA%D8%AC%D9%87%DB%8C%D8%B2%D8%A7%D8%AA-%D8%AA%D8%B3%D8%AA-%D8%AF%D9%82%DB%8C%D9%82_2850769_1556354)
+- [کارگر کارخانه روشنایی](https://stockcake.com/fa/i/%DA%A9%D8%A7%D8%B1%DA%AF%D8%B1-%DA%A9%D8%A7%D8%B1%D8%AE%D8%A7%D9%86%D9%87-%D8%B1%D9%88%D8%B4%D9%86%D8%A7%DB%8C%DB%8C_4677407_1992158)
+
+فونت Vazirmatn به‌صورت آنلاین بارگذاری می‌شود و در صورت عدم دسترسی، فونت‌های سیستمی فارسی جایگزین می‌شوند.
+
+## نکته‌های نسخه نمایشی
+قیمت‌ها، امتیازها، موجودی، نظرها، رهگیری و سفارش‌ها نمونه هستند. پرداخت واقعی انجام نمی‌شود و هیچ اطلاعات بانکی دریافت نمی‌شود. سبد خرید و علاقه‌مندی‌ها فقط در حافظه محلی مرورگر ذخیره می‌شوند. فرم تماس و خبرنامه نیز داده‌ای به سرور ارسال نمی‌کنند.
