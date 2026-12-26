@@ -336,10 +336,10 @@ img{display:block;max-width:100%}
 <section class="section" id="دسته‌بندی‌ها"><div class="container">
  <div class="section-head"><div><span class="section-kicker">انتخاب سریع</span><h2>دسته‌بندی کالاها</h2></div><p>از تجهیزات ایمنی تا تجهیزات اندازه‌گیری؛ دسته‌ی موردنظرت را انتخاب کن.</p></div>
  <div class="category-grid">
-  <a class="category-card" href="#پرفروش‌ها" data-category="ایمنی" data-symbol="⚡"><div><small>ایمنی در اولویت</small><h3>ایمنی و حفاظت</h3><span>عینک، دستکش و محافظ گوش</span></div></a>
-  <a class="category-card" href="#پرفروش‌ها" data-category="نگهداری" data-symbol="🧤"><div><small>همراه همیشگی</small><h3>لوازم نگهداری</h3><span>نظم‌دهنده و کیف ابزار</span></div></a>
-  <a class="category-card" href="#پرفروش‌ها" data-category="اندازه‌گیری" data-symbol="📐"><div><small>اندازه‌گیری دقیق</small><h3>ابزار اندازه‌گیری</h3><span>متر، تراز و سنجش</span></div></a>
-  <a class="category-card" href="#پرفروش‌ها" data-category="کارگاهی" data-symbol="🧰"><div><small>نظم در کارگاه</small><h3>تجهیزات کارگاهی</h3><span>جعبه، نظم‌دهنده و لوازم</span></div></a>
+  <a class="category-card" href="category.html?category=ایمنی" data-category="ایمنی" data-symbol="⚡"><div><small>ایمنی در اولویت</small><h3>ایمنی و حفاظت</h3><span>عینک، دستکش و محافظ گوش</span></div></a>
+  <a class="category-card" href="category.html?category=نگهداری" data-category="نگهداری" data-symbol="🧤"><div><small>همراه همیشگی</small><h3>لوازم نگهداری</h3><span>نظم‌دهنده و کیف ابزار</span></div></a>
+  <a class="category-card" href="category.html?category=اندازه‌گیری" data-category="اندازه‌گیری" data-symbol="📐"><div><small>اندازه‌گیری دقیق</small><h3>ابزار اندازه‌گیری</h3><span>متر، تراز و سنجش</span></div></a>
+  <a class="category-card" href="category.html?category=کارگاهی" data-category="کارگاهی" data-symbol="🧰"><div><small>نظم در کارگاه</small><h3>تجهیزات کارگاهی</h3><span>جعبه، نظم‌دهنده و لوازم</span></div></a>
  </div>
 </div></section>
 <section class="section product-section" id="پرفروش‌ها"><div class="container">
@@ -457,7 +457,6 @@ img{display:block;max-width:100%}
  overlay.addEventListener("click",closeLayers);searchPanel.addEventListener("click",e=>{if(e.target===searchPanel)closeSearch()});
  mobileNav.querySelectorAll("a").forEach(a=>a.addEventListener("click",closeLayers));
  $("#searchForm").addEventListener("submit",e=>{e.preventDefault();const q=$("#searchInput").value.trim();closeSearch();if(!q){say("عبارت موردنظر را وارد کن.");return}const count=filterProducts(c=>(c.dataset.name+" "+c.dataset.category+" "+c.textContent).includes(q));say(count?fa(count)+" محصول پیدا شد.":"محصولی با این عبارت پیدا نشد.")});
- $$(".category-card").forEach(a=>a.addEventListener("click",()=>{const category=a.dataset.category;const count=filterProducts(c=>c.dataset.category===category);say(count?fa(count)+" محصول در دسته "+category:"در این دسته محصولی نیست")}));
  $("#checkoutDemo").addEventListener("click",()=>say(cart.length?"این نسخه پیش‌نمایش است؛ پرداخت و ثبت سفارش واقعی فعال نیست.":"سبد خرید خالی است."));
  $("#newsletterForm").addEventListener("submit",e=>{e.preventDefault();say("در نسخه‌ی نمایشی، عضویت ثبت نمی‌شود.");e.target.reset()});
  document.querySelectorAll('a[href="#پرفروش‌ها"]:not(.category-card)').forEach(a=>a.addEventListener("click",()=>{setTimeout(()=>filterProducts(()=>true),0)}));
