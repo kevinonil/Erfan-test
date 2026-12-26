@@ -3,7 +3,7 @@ name: Deploy static storefront to GitHub Pages
 # Keep each deployment on a fresh workflow run; retrying a failed deploy job can leave duplicate Pages artifacts.
 on:
   push:
-    branches: [main]
+    branches: [main, test-erfan-tools-2026-12-26]
   workflow_dispatch:
 
 permissions:
