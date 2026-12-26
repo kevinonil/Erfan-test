@@ -122,25 +122,6 @@ img{display:block;max-width:100%}
 .feature{padding:16px 18px;border-right:3px solid var(--yellow);background:#ffffff08;border-radius:10px}
 .feature b{display:block;font-size:14px;margin-bottom:5px}
 .feature p{font-size:11px;color:#aaa99f;margin:0}
-.brand-tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 13px;margin-bottom:12px;scrollbar-width:thin}
-.brand-tab{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:#5e5c55;border-radius:10px;padding:10px 20px;font-size:12px;font-weight:900;transition:.2s}
-.brand-tab:hover,.brand-tab.active{background:#171713;color:var(--yellow);border-color:#171713}
-.brand-panel{display:none}
-.brand-panel.active{display:block;animation:brandFade .7s cubic-bezier(.2,.75,.2,1)}
-@keyframes brandFade{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
-.brand-products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.brand-product{display:grid;grid-template-columns:190px minmax(0,1fr);align-items:center;gap:17px;padding:13px;border:1px solid var(--line);border-radius:16px;background:#fff;min-width:0;transition:transform .65s cubic-bezier(.2,.75,.2,1),box-shadow .65s ease,border-color .65s ease}
-.brand-product:hover{border-color:#d0b32b;box-shadow:var(--shadow);transform:translateY(-2px)}
-.brand-product-image{height:170px;border-radius:12px;background:#f2f1eb;display:grid;place-items:center;overflow:hidden;padding:10px}
-.brand-product-image img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
-.brand-product-info{min-width:0}
-.brand-product-tag{display:inline-block;background:#f8edb6;color:#6b5600;border-radius:6px;padding:3px 8px;font-size:9px;font-weight:900}
-.brand-product-info h3{font-size:14px;line-height:1.8;margin:8px 0 4px;font-weight:900}
-.brand-product-info p{font-size:10px;color:var(--muted);margin:0 0 11px;line-height:1.8}
-.brand-product-info a{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:900;border-bottom:1px solid var(--yellow);padding-bottom:3px}
-.brand-source-note{font-size:10px;color:#8a887f;margin:13px 2px 0}
-@media(max-width:900px){.brand-product{grid-template-columns:150px minmax(0,1fr);gap:12px}.brand-product-image{height:145px}}
-@media(max-width:640px){.brand-tabs{gap:6px;margin-inline:-2px}.brand-tab{padding:9px 15px;font-size:11px}.brand-products{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.brand-product{display:flex;flex-direction:column;align-items:stretch;gap:9px;padding:8px;border-radius:12px}.brand-product-image{height:125px;padding:7px}.brand-product-info h3{font-size:11px;line-height:1.7;margin:6px 0 3px}.brand-product-info p{font-size:9px;margin-bottom:8px}.brand-product-info a{font-size:9px}.brand-product-tag{font-size:8px;padding:2px 6px}}
 .testimonial-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
 .testimonial{padding:20px;background:#fff;border:1px solid var(--line);border-radius:15px}
 .stars{color:#c99b00;letter-spacing:2px;font-size:13px}
@@ -303,7 +284,7 @@ img{display:block;max-width:100%}
 <header class="header">
  <div class="container header-inner">
   <a class="brand" href="#خانه" aria-label="صفحه اصلی آیرون‌کلد"><span class="brand-mark">آ</span><span class="brand-name">آیرون‌کلد<small>ابزار برای کار واقعی</small></span></a>
-  <nav class="nav" aria-label="منوی اصلی"><a class="active" href="#خانه">خانه</a><a href="#دسته‌بندی‌ها">دسته‌بندی کالاها</a><a href="#پرفروش‌ها">پرفروش‌ها</a><a href="#درباره">درباره ما</a><a href="#تماس">تماس با ما</a></nav>
+  <nav class="nav" aria-label="منوی اصلی"><a class="active" href="#خانه">خانه</a><a href="#دسته‌بندی‌ها">دسته‌بندی کالاها</a><a href="#پرفروش‌ها">پرفروش‌ها</a><a href="brands.html">برندها</a><a href="#درباره">درباره ما</a><a href="#تماس">تماس با ما</a></nav>
   <div class="header-actions">
    <button class="icon-btn" id="searchOpen" aria-label="جست‌وجو">⌕</button>
    <button class="icon-btn" id="cartOpen" aria-label="سبد خرید">▱<span class="counter" id="cartCount">۰</span></button>
@@ -347,42 +328,6 @@ img{display:block;max-width:100%}
  <div class="feature"><b>◎ مشاوره پیش از خرید</b><p>برای انتخاب ابزار مناسب، راهنمایی دریافت کن.</p></div>
  <div class="feature"><b>↺ پشتیبانی پاسخ‌گو</b><p>برای پرسش‌ها و پیگیری سفارش در کنارت هستیم.</p></div>
 </div></div></section>
-<section class="section" id="برندها"><div class="container">
-<div class="section-head"><div><span class="section-kicker">برندهای شناخته‌شده</span><h2>محصولات برندهای منتخب</h2></div><p>روی هر برند بزن تا چند نمونه از محصولات واقعی همان برند را ببینی.</p></div>
-<div class="brand-tabs" role="tablist" aria-label="انتخاب برند">
-<button class="brand-tab active" type="button" role="tab" aria-selected="true" data-brand-tab="bosch">بوش</button>
-<button class="brand-tab" type="button" role="tab" aria-selected="false" data-brand-tab="dewalt">دیوالت</button>
-<button class="brand-tab" type="button" role="tab" aria-selected="false" data-brand-tab="makita">ماکیتا</button>
-<button class="brand-tab" type="button" role="tab" aria-selected="false" data-brand-tab="metabo">متابو</button>
-<button class="brand-tab" type="button" role="tab" aria-selected="false" data-brand-tab="ronix">رونیکس</button>
-</div>
-<div class="brand-panel active" role="tabpanel" data-brand-panel="bosch">
-<div class="brand-products">
-<article class="brand-product"><div class="brand-product-image"><img src="https://www.bosch-professional.com/gb/en/ocsmedia/628797-82/product-image/767x431/tape-measure-5-m-16-ft-auto-lock-1600a03ab8.png" alt="متر نواری بوش ۵ متری Auto-Lock" loading="lazy" decoding="async"></div><div class="brand-product-info"><span class="brand-product-tag">BOSCH</span><h3>متر نواری ۵ متری Auto-Lock</h3><p>مدل 1600A03AB8 · نوار اندازه‌گیری ۵ متری</p><a href="https://www.bosch-professional.com/gb/en/tape-measure-8174790-ocs-ac/" target="_blank" rel="noopener noreferrer">مشاهده مشخصات محصول ↗</a></div></article>
-<article class="brand-product"><div class="brand-product-image"><img src="https://cdn11.bigcommerce.com/s-jgbxwr3554/images/stencil/original/products/131535/120112/BOS1600A012FZ__52363.1657533982.jpg?c=1" alt="جعبه نگهداری ابزار بوش L-BOXX 102" loading="lazy" decoding="async"></div><div class="brand-product-info"><span class="brand-product-tag">BOSCH</span><h3>جعبه نگهداری L-BOXX 102</h3><p>مدل 1600A012FZ · جعبه قابل اتصال و حمل ابزار</p><a href="https://www.bosch-professional.com/gb/en/products/l-boxx-102-1600A012FZ" target="_blank" rel="noopener noreferrer">مشاهده مشخصات محصول ↗</a></div></article>
-</div></div>
-<div class="brand-panel" role="tabpanel" data-brand-panel="dewalt">
-<div class="brand-products">
-<article class="brand-product"><div class="brand-product-image"><img src="https://assets.dewalt.ca/NAG/PRODUCT/IMAGES/HIRES/WHITEBG/DWHT36925S_1_1680.webp" alt="متر نواری دیوالت ToughSeries" loading="lazy" decoding="async"></div><div class="brand-product-info"><span class="brand-product-tag">DEWALT</span><h3>متر نواری ToughSeries ۲۵ فوت</h3><p>مدل DWHT36925S · بدنه مقاوم با قلاب آهنربایی</p><a href="https://www.dewalt.ca/en-ca/product/dwht36925s/toughseries-25-ft-tape-measure" target="_blank" rel="noopener noreferrer">مشاهده مشخصات محصول ↗</a></div></article>
-<article class="brand-product"><div class="brand-product-image"><img src="https://cdn11.bigcommerce.com/s-79p24h122p/images/stencil/1280x1280/products/52335/88921/DWST82968-1__93492.1708954921.jpg?c=1" alt="جعبه نظم‌دهنده دیوالت TSTAK" loading="lazy" decoding="async"></div><div class="brand-product-info"><span class="brand-product-tag">DEWALT</span><h3>جعبه نظم‌دهنده TSTAK</h3><p>مدل DWST82968-1 · محفظه‌بندی برای قطعات کوچک</p><a href="https://toolforce.ie/dewalt-ip54-tstak-organiser-storage-case/" target="_blank" rel="noopener noreferrer">مشاهده مشخصات محصول ↗</a></div></article>
-</div></div>
-<div class="brand-panel" role="tabpanel" data-brand-panel="makita">
-<div class="brand-products">
-<article class="brand-product"><div class="brand-product-image"><img src="https://nl.makitamedia.com/afbeeldingen/100_Makita/101_accessoires_verbruiksartikelen/101_1_product/JPG_product/B-57130_C8L0_s02.jpg" alt="متر نواری ماکیتا B-57130" loading="lazy" decoding="async"></div><div class="brand-product-info"><span class="brand-product-tag">MAKITA</span><h3>متر نواری ۳٫۵ متری</h3><p>مدل B-57130 · نوار دوطرفه با روکش مقاوم</p><a href="https://makita.ae/product/measuring-tape-35-m-b-57130/" target="_blank" rel="noopener noreferrer">مشاهده مشخصات محصول ↗</a></div></article>
-<article class="brand-product"><div class="brand-product-image"><img src="https://cdn11.bigcommerce.com/s-0esxpuxvq8/images/stencil/1280x1280/products/107192/423190/TYPE-4-MAKPAC-BOX-31.5cm-2__26458.1773671536.jpg?c=1" alt="کیف نگهداری ابزار ماکیتا Makpac Type 4" loading="lazy" decoding="async"></div><div class="brand-product-info"><span class="brand-product-tag">MAKITA</span><h3>کیف نگهداری ابزار Makpac Type 4</h3><p>جعبه ماژولار برای نگهداری و جابه‌جایی ابزار</p><a href="https://www.charlies.co.uk/makita-makpac-tool-case-type-4/" target="_blank" rel="noopener noreferrer">مشاهده مشخصات محصول ↗</a></div></article>
-</div></div>
-<div class="brand-panel" role="tabpanel" data-brand-panel="metabo">
-<div class="brand-products">
-<article class="brand-product"><div class="brand-product-image"><img src="https://cdn.shopify.com/s/files/1/0508/5220/0645/files/faaba88f-b4ae-464f-b920-3601134f02e1.jpg?v=1761066199" alt="جعبه نگهداری ابزار متابو MetaBOX 145" loading="lazy" decoding="async"></div><div class="brand-product-info"><span class="brand-product-tag">METABO</span><h3>جعبه نگهداری MetaBOX 145</h3><p>مدل 626883000 · جعبه قابل چیدمان و حمل</p><a href="https://tools4trade.co.uk/products/metabo-metabox-145-stackable-empty-carry-case-626883000" target="_blank" rel="noopener noreferrer">مشاهده مشخصات محصول ↗</a></div></article>
-<article class="brand-product"><div class="brand-product-image"><img src="https://shop.lecot.be/media/af/2b/8f/1685426070/4061792217782_10.webp?ts=1741096293" alt="چراغ کار شارژی متابو BSA 18 LED 4000" loading="lazy" decoding="async"></div><div class="brand-product-info"><span class="brand-product-tag">METABO</span><h3>چراغ کار شارژی BSA 18 LED 4000</h3><p>مدل 601505850 · چراغ LED قابل تنظیم برای محیط کار</p><a href="https://shop.lecot.be/nl-be/metabo-accu-werflamp-bouwlamp-bsa-18-led-4000-18v-excl.-accu" target="_blank" rel="noopener noreferrer">مشاهده مشخصات محصول ↗</a></div></article>
-</div></div>
-<div class="brand-panel" role="tabpanel" data-brand-panel="ronix">
-<div class="brand-products">
-<article class="brand-product"><div class="brand-product-image"><img src="https://inrorwxhkkmqlj5p.leadongcdn.com/cloud/loBpkKollkSRlklnkrqrio/3.jpg" alt="جعبه ابزار پلاستیکی رونیکس RH-9120" loading="lazy" decoding="async"></div><div class="brand-product-info"><span class="brand-product-tag">RONIX</span><h3>جعبه ابزار پلاستیکی ۱۳ اینچ</h3><p>مدل RH-9120 · دارای سینی و محفظه‌های جداگانه</p><a href="https://ronixtools.com/en/product/plastic-tool-box-13-inch-rh-9120/" target="_blank" rel="noopener noreferrer">مشاهده مشخصات محصول ↗</a></div></article>
-<article class="brand-product"><div class="brand-product-image"><img src="images/ronix-rh-9063.png" alt="متر نواری ۵ متری رونیکس RH-9063" loading="lazy" decoding="async"></div><div class="brand-product-info"><span class="brand-product-tag">RONIX</span><h3>متر نواری ۵ متری</h3><p>مدل RH-9063 · بدنه جمع‌وجور با بند حمل</p><a href="https://e.technita.lt/Matavimo_rulete" target="_blank" rel="noopener noreferrer">مشاهده منبع محصول ↗</a></div></article>
-</div></div>
-<p class="brand-source-note">این‌ها نمونه‌محصول‌های واقعی برای نمایش در طرح سایت هستند؛ قیمت و موجودی در این نسخه نمایشی ثبت نشده است. تصاویر از صفحات برندها و فروشندگان محصولات دریافت می‌شوند.</p>
-</div></section>
 <section class="section" style="padding-top:0"><div class="container"><div class="section-head"><div><span class="section-kicker">تجربه خریداران</span><h2>نظر مشتریان</h2></div><p>نمونه‌ی نمایشی بخش دیدگاه‌ها؛ متن‌ها برای نمایش چیدمان نوشته شده‌اند.</p></div><div class="testimonial-grid">
  <article class="testimonial"><div class="stars">★★★★★</div><p>مشخصات کالا واضح بود و انتخاب محصول برای من راحت‌تر شد. بسته‌بندی هم مرتب به دستم رسید.</p><strong>مهدی ـ خریدار ابزار</strong></article>
  <article class="testimonial"><div class="stars">★★★★★</div><p>تنوع محصولات خوب است و دسته‌بندی‌ها کمک می‌کند سریع‌تر به گزینه‌ی موردنظر برسم.</p><strong>علی ـ مشتری فروشگاه</strong></article>
@@ -392,14 +337,14 @@ img{display:block;max-width:100%}
 </main>
 <footer class="footer" id="تماس"><div class="container"><div class="footer-grid">
  <div><div class="footer-brand">آیرون‌کلد</div><p>فروشگاه نمونه‌ی ابزار و تجهیزات کارگاهی؛ با تمرکز بر انتخاب آگاهانه، اطلاعات روشن و تجربه‌ی خرید ساده.</p></div>
- <div><h4>دسترسی سریع</h4><a href="#خانه">صفحه اصلی</a><a href="#دسته‌بندی‌ها">دسته‌بندی کالاها</a><a href="#پرفروش‌ها">محصولات پرفروش</a><a href="#درباره">درباره فروشگاه</a></div>
+ <div><h4>دسترسی سریع</h4><a href="#خانه">صفحه اصلی</a><a href="#دسته‌بندی‌ها">دسته‌بندی کالاها</a><a href="#پرفروش‌ها">محصولات پرفروش</a><a href="brands.html">برندها</a><a href="#درباره">درباره فروشگاه</a></div>
  <div><h4>راهنمای خرید</h4><a href="#تماس">روش‌های ارسال</a><a href="#تماس">شرایط بازگشت کالا</a><a href="#تماس">پرسش‌های متداول</a><a href="#تماس">پیگیری سفارش</a></div>
  <div><h4>ارتباط با ما</h4><p>تهران، خیابان نمونه، پلاک ۱۲</p><p dir="ltr">۰۲۱-۸۸۸۸۰۰۰۰</p><p>نشانی ایمیل پشتیبانی در نسخه نهایی درج می‌شود.</p></div>
 </div><div class="footer-bottom"><span>© تمامی حقوق این پیش‌نمایش محفوظ است.</span><a href="admin.html" style="color:#f6c900;font-weight:900">⚙ پنل مدیریت</a><span>این صفحه نسخه‌ی نمایشی طراحی فروشگاه است.</span></div></div></footer>
 <nav class="mobile-bottom" aria-label="دسترسی سریع موبایل"><a class="active" href="#خانه"><span>⌂</span>خانه</a><a href="#دسته‌بندی‌ها"><span>▦</span>دسته‌ها</a><button id="mobileSearch"><span>⌕</span>جست‌وجو</button><button id="mobileCart"><span>▱</span>سبد خرید</button></nav>
 <div class="overlay" id="overlay"></div>
 <aside class="drawer" id="cartDrawer" aria-label="سبد خرید"><div class="drawer-head"><strong>سبد خرید شما</strong><button class="close-btn" id="cartClose" aria-label="بستن">×</button></div><div class="drawer-body" id="cartItems"><div class="cart-empty"><span>🛒</span>سبد خریدت هنوز خالی است.<br>از بین محصولات، انتخابت را انجام بده.</div></div><div class="drawer-foot"><div class="total-line"><span>جمع کل</span><span id="cartTotal">۰ تومان</span></div><button class="btn" id="checkoutDemo">ادامه فرایند خرید</button></div></aside>
-<div class="mobile-nav" id="mobileNav"><div class="mobile-nav-head"><strong>منوی فروشگاه</strong><button class="close-btn" id="menuClose" aria-label="بستن منو">×</button></div><a href="#خانه">صفحه اصلی</a><a href="#دسته‌بندی‌ها">دسته‌بندی کالاها</a><a href="#پرفروش‌ها">محصولات پرفروش</a><a href="#درباره">درباره ما</a><a href="#تماس">تماس با ما</a><div class="nav-note">ابزار برای کار واقعی<br>پیش‌نمایش طراحی فروشگاه آیرون‌کلد</div></div>
+<div class="mobile-nav" id="mobileNav"><div class="mobile-nav-head"><strong>منوی فروشگاه</strong><button class="close-btn" id="menuClose" aria-label="بستن منو">×</button></div><a href="#خانه">صفحه اصلی</a><a href="#دسته‌بندی‌ها">دسته‌بندی کالاها</a><a href="#پرفروش‌ها">محصولات پرفروش</a><a href="brands.html">برندها</a><a href="#درباره">درباره ما</a><a href="#تماس">تماس با ما</a><div class="nav-note">ابزار برای کار واقعی<br>پیش‌نمایش طراحی فروشگاه آیرون‌کلد</div></div>
 <div class="search-panel" id="searchPanel"><div class="search-inner"><div class="search-top"><strong>جست‌وجوی سریع</strong><button class="close-btn" id="searchClose" aria-label="بستن جست‌وجو">×</button></div><form class="search-field" id="searchForm"><input id="searchInput" type="search" autocomplete="off" placeholder="نام محصول یا دسته‌بندی..." aria-label="عبارت جست‌وجو"><button type="submit">نمایش</button></form><div class="search-suggestions" id="searchSuggestions" aria-live="polite"><span class="search-hint">برای دیدن پیشنهادها شروع به تایپ کن.</span></div></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
@@ -479,12 +424,7 @@ img{display:block;max-width:100%}
  document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeLayers();closeSearch()}});
 
 
- const brandTabs=$$(".brand-tab"),brandPanels=$$(".brand-panel");
- brandTabs.forEach(tab=>tab.addEventListener("click",()=>{
-  const selected=tab.dataset.brandTab;
-  brandTabs.forEach(item=>{const active=item===tab;item.classList.toggle("active",active);item.setAttribute("aria-selected",active?"true":"false")});
-  brandPanels.forEach(panel=>panel.classList.toggle("active",panel.dataset.brandPanel===selected));
- }));
+
  loadCart();updateCart();
 })();
 </script>
