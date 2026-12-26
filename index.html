@@ -259,6 +259,19 @@ img{display:block;max-width:100%}
 .clear-cart{width:100%;margin-top:16px;border:1px solid #d8d5c9;border-radius:9px;background:#fff;padding:10px;color:#a33b32;font:inherit;font-size:11px;font-weight:800}
 .clear-cart:hover{background:#fff1ef;border-color:#c66}
 
+/* جلوگیری از هایلایت آبی و دستگیره انتخاب متن هنگام لمس کارت در موبایل */
+.product-card,
+.product-card *,
+.product-card-inner,
+.product-card-front,
+.product-card-back{
+  -webkit-user-select:none;
+  user-select:none;
+  -webkit-tap-highlight-color:transparent;
+  -webkit-touch-callout:none;
+}
+.product-card{touch-action:manipulation}
+
 /* کارت محصول سه‌بعدی */
 .product-card{perspective:1200px;cursor:pointer}
 .product-card-inner{position:relative;height:100%;transform-style:preserve-3d;transition:transform .72s cubic-bezier(.2,.72,.2,1)}
