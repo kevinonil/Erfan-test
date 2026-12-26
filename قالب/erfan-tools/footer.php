@@ -1,0 +1,1 @@
+<footer class="foot"><div class="wrap"><strong>ERFAN TOOLS ⚒</strong><p>فروشگاه آزمایشی ابزار و تجهیزات کارگاهی</p></div></footer><?php wp_footer(); ?></body></html>
