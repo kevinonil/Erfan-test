@@ -1,6 +1,7 @@
 name: Deploy static storefront to GitHub Pages
 
 # Keep each deployment on a fresh workflow run; retrying a failed deploy job can leave duplicate Pages artifacts.
+# Publish the approved Erfan Tools demo from main.
 on:
   push:
     branches: [main, test-erfan-tools-2026-12-26]
