@@ -2,7 +2,7 @@
 """Cache locally hosted product photos for the GitHub Pages brand catalogue."""
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urljoin, urlparse
+from urllib.parse import urljoin, urlparse, quote\nfrom io import BytesIO\nfrom PIL import Image
 from urllib.request import Request, urlopen
 import mimetypes, re, sys
 
@@ -45,7 +45,7 @@ class Images(HTMLParser):
                 self.candidates.append(a["srcset"].split(",")[-1].strip().split(" ")[0])
 
 def get(url):
-    req=Request(url,headers={"User-Agent":"Mozilla/5.0 (compatible; IroncladDemo/1.0)","Accept":"text/html,image/avif,image/webp,image/apng,image/*,*/*;q=0.8"})
+    url=quote(url,safe=":/?&=%")\n    req=Request(url,headers={"User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131 Safari/537.36","Accept":"text/html,image/avif,image/webp,image/apng,image/*,*/*;q=0.8"})
     with urlopen(req,timeout=35) as r:
         return r.read(),r.headers.get("Content-Type",""),r.geturl()
 
@@ -67,15 +67,15 @@ def download(name, source):
                 continue
         if not image: raise RuntimeError("no usable product image found in "+source)
         data,ctype,final=image
-    if not ctype.startswith("image/") or len(data)<4000:
-        raise RuntimeError("not a valid image: "+source+" ("+ctype+", "+str(len(data))+" bytes)")
-    ext={ "image/jpeg":".jpg","image/png":".png","image/webp":".webp","image/gif":".gif" }.get(ctype.split(";")[0],Path(urlparse(final).path).suffix or ".jpg")
-    target=DEST/(Path(name).stem+ext)
-    # Normalize extension to the actual downloaded format, and keep page paths in sync.
-    target.write_bytes(data)
-    expected=DEST/name
-    if target!=expected and expected.exists(): expected.unlink()
-    print("OK",target.relative_to(ROOT),len(data),final)
+    if len(data)<4000:
+        raise RuntimeError("image response too small: "+source+" ("+str(len(data))+" bytes)")
+    try:
+        picture=Image.open(BytesIO(data)).convert("RGB")
+        target=DEST/name
+        picture.save(target,"JPEG",quality=91,optimize=True)
+    except Exception as e:
+        raise RuntimeError("could not decode image from "+source+": "+str(e))
+    print("OK",target.relative_to(ROOT),target.stat().st_size,final)
     return target.name
 
 failures=[]
