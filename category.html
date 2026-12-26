@@ -40,7 +40,8 @@ const products=[
 ];
 const descriptions={"ایمنی":"تجهیزات محافظت فردی و لوازم ایمنی برای استفاده در محیط کار و کارگاه.","نگهداری":"لوازم کاربردی برای نگهداری، محافظت و مرتب‌سازی ابزارها.","اندازه‌گیری":"ابزارهای اندازه‌گیری برای کارهای دقیق و روزمره.","کارگاهی":"تجهیزات و لوازم کاربردی برای نظم و آماده‌سازی فضای کارگاه."};
 const params=new URLSearchParams(location.search),category=params.get("category")||"ایمنی";
-const current=products.filter(p=>p.category===category);
+let customProducts=[];try{const saved=JSON.parse(localStorage.getItem("ironclad-admin-products")||"[]");if(Array.isArray(saved))customProducts=saved.filter(p=>p&&typeof p.name==="string"&&Number.isFinite(Number(p.price))&&p.category===category).map(p=>({name:p.name,title:p.name,category:p.category,categoryName:({ایمنی:"ایمنی و حفاظت",نگهداری:"لوازم نگهداری",اندازه‌گیری:"ابزار اندازه‌گیری",کارگاهی:"تجهیزات کارگاهی"})[p.category]||"محصول افزوده‌شده",price:Number(p.price),symbol:p.symbol||"🛠️",rating:"محصول ثبت‌شده",tag:"جدید"}))}catch(e){}
+const current=products.filter(p=>p.category===category).concat(customProducts);
 const names={"ایمنی":"ایمنی و حفاظت","نگهداری":"لوازم نگهداری","اندازه‌گیری":"ابزار اندازه‌گیری","کارگاهی":"تجهیزات کارگاهی"};
 const categoryName=names[category]||"دسته‌بندی محصولات";
 document.title=categoryName+" | آیرون‌کلد";
