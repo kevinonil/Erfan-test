@@ -22,7 +22,6 @@ ASSETS = [
     ("makita-mkp081.jpg", "https://nariix.com/خرید/جعبه-کیف-ابزار/pid_50635140/کیف-ابزار-ماکیتا-مدل-mkp081/"),
     ("makita-05468.jpg", "https://nariix.com/خرید/جعبه-کیف-ابزار/pid_36676230/کیف-ابزار-ماکیتا-مدل-05468/"),
     ("makita-05555.jpg", "https://nariix.com/خرید/جعبه-کیف-ابزار/pid_36675161/کوله-پشتی-ابزار-ماکیتا-مدل-05555/"),
-    ("makita-p91001.jpg", "https://germanymode.com/Product/جعبه-و-کیف-ابزار-ماکیتا-ژاپن-Makita-P-91001/42505"),
     ("metabo-metaloc-ii.jpg", "https://www.metaboiran.ir/uploads/products/sait1%285%29.jpg"),
     ("metabo-metaloc-iv.jpg", "https://www.metaboiran.ir/uploads/products/site1.jpg"),
     ("metabo-ld30.jpg", "https://www.metaboiran.ir/uploads/products/sait1%287%29.jpg"),
