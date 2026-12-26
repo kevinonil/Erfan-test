@@ -71,6 +71,43 @@ img{display:block;max-width:100%}
 .section-kicker{color:#9a7c00;font-size:11px;font-weight:900}
 .text-link{font-size:12px;font-weight:800;border-bottom:2px solid var(--yellow);padding-bottom:4px;white-space:nowrap}
 .category-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+/* کیت شروع مشاغل */
+.job-starter{background:#eae8df}
+.job-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.job-tab{border:1px solid #d8d5c9;background:#fff;border-radius:14px;padding:17px 12px;text-align:right;display:flex;align-items:center;gap:12px;transition:.2s;color:var(--ink)}
+.job-tab .job-icon{width:48px;height:48px;flex:0 0 48px;border-radius:12px;background:#f2efdf;display:grid;place-items:center;font-size:27px}
+.job-tab strong{display:block;font-size:14px;font-weight:900}
+.job-tab small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.job-tab.active,.job-tab:hover{border-color:var(--yellow);background:#fff9d9;box-shadow:0 5px 18px #17170f0d}
+.job-tab.active .job-icon{background:var(--yellow)}
+.job-panel{display:none;margin-top:20px;padding:20px;background:#fff;border:1px solid var(--line);border-radius:18px}
+.job-panel.active{display:block;animation:jobReveal .3s ease both}
+.job-panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.job-panel-head h3{margin:0;font-size:19px;font-weight:900}
+.job-panel-head p{margin:3px 0 0;color:var(--muted);font-size:11px}
+.job-panel-head span{font-size:10px;background:#f6edbd;color:#705b00;padding:6px 10px;border-radius:8px;white-space:nowrap;font-weight:900}
+.job-products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.job-products .product-card{box-shadow:none}
+.job-products .product-visual{height:130px}
+.job-products .product-symbol{font-size:62px}
+.job-products .product-info{padding:11px}
+.job-products .product-title{font-size:12px;min-height:44px}
+@keyframes jobReveal{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:640px){
+ .job-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .job-tab{padding:12px 9px;gap:8px}
+ .job-tab .job-icon{width:40px;height:40px;flex-basis:40px;font-size:23px}
+ .job-tab strong{font-size:12px}
+ .job-panel{padding:13px;margin-top:14px}
+ .job-panel-head h3{font-size:16px}
+ .job-products{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .job-products .product-visual{height:112px}
+ .job-products .product-symbol{font-size:54px}
+ .job-products .product-info{padding:9px}
+ .job-products .product-title{font-size:11px;min-height:42px}
+ .job-products .price{font-size:16px}
+ .job-products .add-btn{padding:7px 8px;font-size:9px}
+}
 .category-card{min-height:190px;position:relative;overflow:hidden;border-radius:16px;background:linear-gradient(145deg,#34332a,#171713);color:#fff;padding:19px;display:flex;align-items:end;isolation:isolate}
 .category-card:before{content:attr(data-symbol);position:absolute;inset:8px 10px auto auto;font-size:68px;line-height:1;color:#f6c90028;font-weight:900;z-index:-1}
 .category-card:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#080807 0%,transparent 90%);z-index:-1}
@@ -353,6 +390,53 @@ img{display:block;max-width:100%}
   <a class="category-card" href="category.html?category=کارگاهی" data-category="کارگاهی" data-symbol="🧰"><div><small>نظم در کارگاه</small><h3>تجهیزات کارگاهی</h3><span>جعبه، نظم‌دهنده و لوازم</span></div></a>
  </div>
 </div></section>
+
+<section class="section job-starter" id="کیت-شروع-مشاغل"><div class="container">
+ <div class="section-head"><div><span class="section-kicker">از همین‌جا شروع کن</span><h2>کیت شروع هر شغل</h2></div><p>شغلت را انتخاب کن تا وسایل پایه‌ای موردنیاز برای شروع کار را یک‌جا ببینی.</p></div>
+ <div class="job-tabs" role="tablist" aria-label="انتخاب شغل">
+  <button class="job-tab active" type="button" role="tab" aria-selected="true" aria-controls="job-mechanic" data-job="mechanic"><span class="job-icon">🔧</span><span><strong>مکانیک</strong><small>تعمیر و سرویس خودرو</small></span></button>
+  <button class="job-tab" type="button" role="tab" aria-selected="false" aria-controls="job-electrician" data-job="electrician"><span class="job-icon">⚡</span><span><strong>برق‌کار</strong><small>ابزار برق‌کاری</small></span></button>
+  <button class="job-tab" type="button" role="tab" aria-selected="false" aria-controls="job-carpenter" data-job="carpenter"><span class="job-icon">🪚</span><span><strong>نجار</strong><small>کارهای چوب و برش</small></span></button>
+  <button class="job-tab" type="button" role="tab" aria-selected="false" aria-controls="job-plumber" data-job="plumber"><span class="job-icon">🔩</span><span><strong>لوله‌کش</strong><small>نصب و تعمیر لوله</small></span></button>
+ </div>
+ <div class="job-panel active" id="job-mechanic" role="tabpanel">
+  <div class="job-panel-head"><div><h3>کیت شروع مکانیک</h3><p>پوشاک، ایمنی و ابزارهای پایه برای شروع کار تعمیراتی</p></div><span>۴ محصول پیشنهادی</span></div>
+  <div class="job-products">
+   <article class="product-card" data-name="لباس کار مکانیکی" data-category="ایمنی" data-price="1250000"><div class="product-visual"><span class="product-label">پوشاک کار</span><span class="product-symbol">🦺</span></div><div class="product-info"><div class="product-category">لباس و پوشش</div><div class="product-title">لباس کار دو تکه مقاوم</div><div class="price-line"><strong class="price">۱٬۲۵۰٬۰۰۰</strong><span class="currency">تومان</span></div><div class="product-bottom"><span class="stock">● موجود</span><button class="add-btn" type="button">افزودن به سبد</button></div></div></article>
+   <article class="product-card" data-name="کلاه ایمنی کارگاهی" data-category="ایمنی" data-price="420000"><div class="product-visual"><span class="product-label">ایمنی</span><span class="product-symbol">⛑️</span></div><div class="product-info"><div class="product-category">حفاظت سر</div><div class="product-title">کلاه ایمنی کارگاهی</div><div class="price-line"><strong class="price">۴۲۰٬۰۰۰</strong><span class="currency">تومان</span></div><div class="product-bottom"><span class="stock">● موجود</span><button class="add-btn" type="button">افزودن به سبد</button></div></div></article>
+   <article class="product-card" data-name="دستکش ضدروغن مکانیکی" data-category="ایمنی" data-price="285000"><div class="product-visual"><span class="product-label">محافظ دست</span><span class="product-symbol">🧤</span></div><div class="product-info"><div class="product-category">ایمنی و حفاظت</div><div class="product-title">دستکش کار مقاوم به روغن</div><div class="price-line"><strong class="price">۲۸۵٬۰۰۰</strong><span class="currency">تومان</span></div><div class="product-bottom"><span class="stock">● موجود</span><button class="add-btn" type="button">افزودن به سبد</button></div></div></article>
+   <article class="product-card" data-name="ست آچار مکانیکی" data-category="کارگاهی" data-price="1850000"><div class="product-visual"><span class="product-label">ابزار پایه</span><span class="product-symbol">🔧</span></div><div class="product-info"><div class="product-category">ابزار دستی</div><div class="product-title">ست آچار ترکیبی مکانیکی</div><div class="price-line"><strong class="price">۱٬۸۵۰٬۰۰۰</strong><span class="currency">تومان</span></div><div class="product-bottom"><span class="stock">● موجود</span><button class="add-btn" type="button">افزودن به سبد</button></div></div></article>
+  </div>
+ </div>
+ <div class="job-panel" id="job-electrician" role="tabpanel" hidden>
+  <div class="job-panel-head"><div><h3>کیت شروع برق‌کار</h3><p>تجهیزات پایه و وسایل حفاظت برای کارهای برق‌کاری</p></div><span>۴ محصول پیشنهادی</span></div>
+  <div class="job-products">
+   <article class="product-card" data-name="لباس کار برق‌کاری" data-category="ایمنی" data-price="1180000"><div class="product-visual"><span class="product-label">پوشاک کار</span><span class="product-symbol">🦺</span></div><div class="product-info"><div class="product-category">لباس و پوشش</div><div class="product-title">لباس کار آستین‌بلند</div><div class="price-line"><strong class="price">۱٬۱۸۰٬۰۰۰</strong><span class="currency">تومان</span></div><div class="product-bottom"><span class="stock">● موجود</span><button class="add-btn" type="button">افزودن به سبد</button></div></div></article>
+   <article class="product-card" data-name="عینک محافظ برق‌کار" data-category="ایمنی" data-price="310000"><div class="product-visual"><span class="product-label">حفاظت چشم</span><span class="product-symbol">🥽</span></div><div class="product-info"><div class="product-category">ایمنی و حفاظت</div><div class="product-title">عینک محافظ شفاف</div><div class="price-line"><strong class="price">۳۱۰٬۰۰۰</strong><span class="currency">تومان</span></div><div class="product-bottom"><span class="stock">● موجود</span><button class="add-btn" type="button">افزودن به سبد</button></div></div></article>
+   <article class="product-card" data-name="پیچ گوشتی عایق برق" data-category="کارگاهی" data-price="690000"><div class="product-visual"><span class="product-label">ابزار دستی</span><span class="product-symbol">🪛</span></div><div class="product-info"><div class="product-category">ابزار برق‌کاری</div><div class="product-title">ست پیچ‌گوشتی عایق‌دار</div><div class="price-line"><strong class="price">۶۹۰٬۰۰۰</strong><span class="currency">تومان</span></div><div class="product-bottom"><span class="stock">● موجود</span><button class="add-btn" type="button">افزودن به سبد</button></div></div></article>
+   <article class="product-card" data-name="مولتی متر دیجیتال" data-category="اندازه‌گیری" data-price="980000"><div class="product-visual"><span class="product-label">اندازه‌گیری</span><span class="product-symbol">📟</span></div><div class="product-info"><div class="product-category">ابزار سنجش</div><div class="product-title">مولتی‌متر دیجیتال پایه</div><div class="price-line"><strong class="price">۹۸۰٬۰۰۰</strong><span class="currency">تومان</span></div><div class="product-bottom"><span class="stock">● موجود</span><button class="add-btn" type="button">افزودن به سبد</button></div></div></article>
+  </div>
+ </div>
+ <div class="job-panel" id="job-carpenter" role="tabpanel" hidden>
+  <div class="job-panel-head"><div><h3>کیت شروع نجار</h3><p>وسایل اولیه اندازه‌گیری، برش و محافظت فردی</p></div><span>۴ محصول پیشنهادی</span></div>
+  <div class="job-products">
+   <article class="product-card" data-name="پیشبند نجاری" data-category="ایمنی" data-price="520000"><div class="product-visual"><span class="product-label">پوشاک کار</span><span class="product-symbol">🥋</span></div><div class="product-info"><div class="product-category">لباس و پوشش</div><div class="product-title">پیش‌بند ضخیم نجاری</div><div class="price-line"><strong class="price">۵۲۰٬۰۰۰</strong><span class="currency">تومان</span></div><div class="product-bottom"><span class="stock">● موجود</span><button class="add-btn" type="button">افزودن به سبد</button></div></div></article>
+   <article class="product-card" data-name="گوشی محافظ صدا نجاری" data-category="ایمنی" data-price="390000"><div class="product-visual"><span class="product-label">حفاظت گوش</span><span class="product-symbol">🎧</span></div><div class="product-info"><div class="product-category">ایمنی و حفاظت</div><div class="product-title">گوشی محافظ صدا</div><div class="price-line"><strong class="price">۳۹۰٬۰۰۰</strong><span class="currency">تومان</span></div><div class="product-bottom"><span class="stock">● موجود</span><button class="add-btn" type="button">افزودن به سبد</button></div></div></article>
+   <article class="product-card" data-name="متر پنج متری نجاری" data-category="اندازه‌گیری" data-price="275000"><div class="product-visual"><span class="product-label">اندازه‌گیری</span><span class="product-symbol">📏</span></div><div class="product-info"><div class="product-category">ابزار اندازه‌گیری</div><div class="product-title">متر نواری ۵ متری</div><div class="price-line"><strong class="price">۲۷۵٬۰۰۰</strong><span class="currency">تومان</span></div><div class="product-bottom"><span class="stock">● موجود</span><button class="add-btn" type="button">افزودن به سبد</button></div></div></article>
+   <article class="product-card" data-name="اره دستی نجاری" data-category="کارگاهی" data-price="610000"><div class="product-visual"><span class="product-label">ابزار برش</span><span class="product-symbol">🪚</span></div><div class="product-info"><div class="product-category">ابزار دستی</div><div class="product-title">اره دستی چوب‌بری</div><div class="price-line"><strong class="price">۶۱۰٬۰۰۰</strong><span class="currency">تومان</span></div><div class="product-bottom"><span class="stock">● موجود</span><button class="add-btn" type="button">افزودن به سبد</button></div></div></article>
+  </div>
+ </div>
+ <div class="job-panel" id="job-plumber" role="tabpanel" hidden>
+  <div class="job-panel-head"><div><h3>کیت شروع لوله‌کش</h3><p>ابزارهای پایه برای نصب، بازکردن و اندازه‌گیری اتصالات</p></div><span>۴ محصول پیشنهادی</span></div>
+  <div class="job-products">
+   <article class="product-card" data-name="لباس کار لوله کشی" data-category="ایمنی" data-price="1120000"><div class="product-visual"><span class="product-label">پوشاک کار</span><span class="product-symbol">🦺</span></div><div class="product-info"><div class="product-category">لباس و پوشش</div><div class="product-title">لباس کار مقاوم و راحت</div><div class="price-line"><strong class="price">۱٬۱۲۰٬۰۰۰</strong><span class="currency">تومان</span></div><div class="product-bottom"><span class="stock">● موجود</span><button class="add-btn" type="button">افزودن به سبد</button></div></div></article>
+   <article class="product-card" data-name="دستکش ضدآب لوله کشی" data-category="ایمنی" data-price="240000"><div class="product-visual"><span class="product-label">محافظ دست</span><span class="product-symbol">🧤</span></div><div class="product-info"><div class="product-category">ایمنی و حفاظت</div><div class="product-title">دستکش کار ضدآب</div><div class="price-line"><strong class="price">۲۴۰٬۰۰۰</strong><span class="currency">تومان</span></div><div class="product-bottom"><span class="stock">● موجود</span><button class="add-btn" type="button">افزودن به سبد</button></div></div></article>
+   <article class="product-card" data-name="آچار لوله گیر" data-category="کارگاهی" data-price="740000"><div class="product-visual"><span class="product-label">ابزار اصلی</span><span class="product-symbol">🔧</span></div><div class="product-info"><div class="product-category">ابزار دستی</div><div class="product-title">آچار لوله‌گیر سایز متوسط</div><div class="price-line"><strong class="price">۷۴۰٬۰۰۰</strong><span class="currency">تومان</span></div><div class="product-bottom"><span class="stock">● موجود</span><button class="add-btn" type="button">افزودن به سبد</button></div></div></article>
+   <article class="product-card" data-name="متر نواری لوله کشی" data-category="اندازه‌گیری" data-price="230000"><div class="product-visual"><span class="product-label">اندازه‌گیری</span><span class="product-symbol">📏</span></div><div class="product-info"><div class="product-category">ابزار اندازه‌گیری</div><div class="product-title">متر نواری مقاوم ۵ متری</div><div class="price-line"><strong class="price">۲۳۰٬۰۰۰</strong><span class="currency">تومان</span></div><div class="product-bottom"><span class="stock">● موجود</span><button class="add-btn" type="button">افزودن به سبد</button></div></div></article>
+  </div>
+ </div>
+ <p class="strip-note">قیمت‌ها و ترکیب کیت‌ها در این نسخه نمایشی هستند؛ تجهیزات ایمنی باید متناسب با نوع کار و استاندارد مربوط انتخاب شوند.</p>
+</div></section>
 <section class="section product-section" id="پرفروش‌ها"><div class="container">
  <div class="section-head"><div><span class="section-kicker">انتخاب کاربران</span><h2>محصولات پرفروش</h2></div><p>چند انتخاب محبوب برای شروع؛ قیمت‌ها و مشخصات در این پیش‌نمایش نمونه هستند.</p></div>
  <div class="product-grid" id="productGrid">
@@ -466,7 +550,13 @@ img{display:block;max-width:100%}
   const add=document.createElement("button");add.className="add-btn";add.type="button";add.textContent="افزودن به سبد";bottom.append(stock,add);
   info.append(cat,title,rating,priceLine,bottom);card.append(visual,info);$("#productGrid").appendChild(card);
  });
- $$(".add-btn").forEach(btn=>btn.addEventListener("click",()=>{
+ // انتخاب شغل و نمایش کیت شروع مرتبط
+ $(".job-tab").forEach(tab=>tab.addEventListener("click",()=>{
+  const job=tab.dataset.job;
+  $(".job-tab").forEach(item=>{const active=item===tab;item.classList.toggle("active",active);item.setAttribute("aria-selected",String(active))});
+  $(".job-panel").forEach(panel=>{const active=panel.id==="job-"+job;panel.classList.toggle("active",active);panel.hidden=!active});
+ }));
+ $(".add-btn").forEach(btn=>btn.addEventListener("click",()=>{
   const card=btn.closest(".product-card"),name=card.dataset.name,price=Number(card.dataset.price),symbol=card.querySelector(".product-symbol").textContent;
   const found=cart.find(x=>x.name===name);if(found)found.qty++;else cart.push({name,price,symbol,qty:1});
   updateCart();say("محصول به سبد خرید اضافه شد.");
