@@ -111,7 +111,7 @@ img{display:block;max-width:100%}
 .add-btn:hover{background:var(--yellow);color:#111}
 
 /* کارت آزمایشی چرخشی؛ فقط عینک محافظ در صفحه اصلی */
-.flip-test{perspective:1200px;cursor:pointer;outline-offset:4px}
+.flip-test{perspective:1200px;cursor:grab;outline-offset:4px;touch-action:pan-y;user-select:none;-webkit-user-select:none}.flip-test:active{cursor:grabbing}
 .flip-test .flip-inner{display:grid;transform-style:preserve-3d;transition:transform .72s cubic-bezier(.2,.75,.2,1);min-height:100%}
 .flip-test.is-flipped .flip-inner{transform:rotateY(180deg)}
 .flip-test .flip-front,.flip-test .flip-back{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;min-width:0}
@@ -338,13 +338,13 @@ img{display:block;max-width:100%}
    <div class="flip-inner">
     <div class="flip-front">
      <div class="product-visual"><span class="product-label">پرفروش</span><button class="favorite" aria-label="افزودن به علاقه‌مندی‌ها">♡</button><span class="product-symbol">🥽</span></div>
-     <div class="product-info"><div class="product-category">ایمنی و حفاظت</div><div class="product-title">عینک محافظ کارگاهی ضدخش</div><div class="product-rating">★★★★★ <span>۴٫۸ از ۵</span></div><div class="price-line"><strong class="price">۴۸۵٬۰۰۰</strong><span class="currency">تومان</span></div><div class="product-bottom"><span class="stock">● موجود در انبار</span><button class="add-btn">افزودن به سبد</button></div><div class="flip-hint">برای دیدن کاربرد محصول، کارت را لمس کن ↻</div></div>
+     <div class="product-info"><div class="product-category">ایمنی و حفاظت</div><div class="product-title">عینک محافظ کارگاهی ضدخش</div><div class="product-rating">★★★★★ <span>۴٫۸ از ۵</span></div><div class="price-line"><strong class="price">۴۸۵٬۰۰۰</strong><span class="currency">تومان</span></div><div class="product-bottom"><span class="stock">● موجود در انبار</span><button class="add-btn">افزودن به سبد</button></div><div class="flip-hint">برای چرخاندن کارت، آن را به چپ یا راست بکش ↔</div></div>
     </div>
     <div class="flip-back" aria-hidden="true">
      <span class="back-tag">راهنمای محصول</span><div class="back-icon">🥽</div><h3>عینک محافظ کارگاهی</h3>
      <p>برای محافظت از چشم‌ها در برابر گردوغبار، ذرات ریز و پاشش‌های سبک هنگام کارهای کارگاهی و تعمیراتی استفاده می‌شود.</p>
      <ul><li>مناسب کارهای عمومی کارگاهی و تعمیرات</li><li>کمک به کاهش تماس ذرات با چشم</li><li>پیش از استفاده، سالم بودن لنز و تناسب عینک را بررسی کن</li></ul>
-     <span class="back-return">برای برگشت، دوباره کارت را لمس کن ↻</span>
+     <span class="back-return">برای برگشت، کارت را به چپ یا راست بکش ↔</span>
     </div>
    </div>
   </article>
@@ -430,11 +430,22 @@ img{display:block;max-width:100%}
   updateCart();say("محصول به سبد خرید اضافه شد.");
  }));
  $(".favorite").forEach(btn=>btn.addEventListener("click",()=>{btn.classList.toggle("on");btn.textContent=btn.classList.contains("on")?"♥":"♡";say(btn.classList.contains("on")?"به علاقه‌مندی‌ها اضافه شد.":"از علاقه‌مندی‌ها حذف شد.")}));
- // آزمایش چرخش فقط برای کارت عینک؛ لمس مجدد آن را به رو برمی‌گرداند.
+ // چرخش کارت عینک با کشیدن انگشت یا ماوس به چپ و راست
  const glassesCard=$(".flip-test");
  if(glassesCard){
+  let startX=0,startY=0,tracking=false;
   const toggleGlasses=()=>{glassesCard.classList.toggle("is-flipped");glassesCard.querySelector(".flip-back").setAttribute("aria-hidden",String(!glassesCard.classList.contains("is-flipped")))};
-  glassesCard.addEventListener("click",e=>{if(e.target.closest("button"))return;toggleGlasses()});
+  glassesCard.addEventListener("pointerdown",e=>{
+   if(e.target.closest("button"))return;
+   startX=e.clientX;startY=e.clientY;tracking=true;
+  });
+  glassesCard.addEventListener("pointerup",e=>{
+   if(!tracking)return;
+   tracking=false;
+   const dx=e.clientX-startX,dy=e.clientY-startY;
+   if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.25)toggleGlasses();
+  });
+  glassesCard.addEventListener("pointercancel",()=>{tracking=false});
   glassesCard.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&!e.target.closest("button")){e.preventDefault();toggleGlasses()}});
  }
 
