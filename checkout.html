@@ -12,12 +12,12 @@ const submitOrder=document.querySelector("#submitOrder");
 let postalFormatChecked=false;
 function toEnglishDigits(value){return value.replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d))}
 checkPostal.addEventListener("click",()=>{
- const code=toEnglishDigits(postalInput.value).replace(/[\\s-]/g,"");
+ const code=toEnglishDigits(postalInput.value).replace(/[\s-]/g,"");
  postalInput.value=code;
  postalFormatChecked=false;
  submitOrder.disabled=true;
  postalStatus.className="postal-status";
- if(!/^\\d{10}$/.test(code)){
+ if(!/^\d{10}$/.test(code)){
   postalStatus.textContent="کد پستی باید دقیقاً ۱۰ رقم باشد. لطفاً عدد را بررسی کن.";
   postalStatus.classList.add("bad");
   return;
