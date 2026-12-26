@@ -250,6 +250,14 @@ img{display:block;max-width:100%}
 }
 @media(max-width:360px){.container{width:calc(100% - 22px)}.hero h1{font-size:35px}.product-visual{height:120px}.product-symbol{font-size:54px}.add-btn{padding:6px}.category-card{min-height:132px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+.qty-control{display:flex;align-items:center;gap:9px;margin-top:8px}
+.qty-control button{width:25px;height:25px;border:1px solid #d8d5c9;border-radius:7px;background:#fff;font-weight:900;color:#171713}
+.qty-control button:hover{background:var(--yellow);border-color:var(--yellow)}
+.qty-control b{font-size:11px;min-width:15px;text-align:center}
+.cart-details{min-width:0}
+.clear-cart{width:100%;margin-top:16px;border:1px solid #d8d5c9;border-radius:9px;background:#fff;padding:10px;color:#a33b32;font:inherit;font-size:11px;font-weight:800}
+.clear-cart:hover{background:#fff1ef;border-color:#c66}
 </style>
 </head>
 <body>
@@ -328,37 +336,50 @@ img{display:block;max-width:100%}
  const overlay=$("#overlay"),drawer=$("#cartDrawer"),mobileNav=$("#mobileNav"),searchPanel=$("#searchPanel"),toast=$("#toast");
  let cart=[],toastTimer;
  const fa=n=>Number(n).toLocaleString("fa-IR");
+ const money=n=>fa(n)+" تومان";
  function say(msg){toast.textContent=msg;toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),2400)}
+ function saveCart(){try{localStorage.setItem("ironclad-demo-cart",JSON.stringify(cart))}catch(e){}}
+ function loadCart(){try{const data=JSON.parse(localStorage.getItem("ironclad-demo-cart")||"[]");if(Array.isArray(data))cart=data.filter(x=>x&&typeof x.name==="string"&&Number.isFinite(x.price)&&Number.isFinite(x.qty)&&x.qty>0)}catch(e){cart=[]}}
  function closeLayers(){overlay.classList.remove("show");drawer.classList.remove("show");mobileNav.classList.remove("show");document.body.classList.remove("lock")}
- function openDrawer(){closeLayers();overlay.classList.add("show");drawer.classList.add("show");document.body.classList.add("lock")}
+ function openDrawer(){closeSearch();closeLayers();overlay.classList.add("show");drawer.classList.add("show");document.body.classList.add("lock")}
  function openMenu(){closeLayers();overlay.classList.add("show");mobileNav.classList.add("show");document.body.classList.add("lock")}
  function openSearch(){closeLayers();searchPanel.classList.add("show");document.body.classList.add("lock");setTimeout(()=>$("#searchInput").focus(),80)}
- function closeSearch(){searchPanel.classList.remove("show");document.body.classList.remove("lock")}
+ function closeSearch(){searchPanel.classList.remove("show");if(!drawer.classList.contains("show")&&!mobileNav.classList.contains("show"))document.body.classList.remove("lock")}
  function updateCart(){
-  $("#cartCount").textContent=fa(cart.reduce((n,x)=>n+x.qty,0));
-  $("#cartTotal").textContent=fa(cart.reduce((n,x)=>n+x.price*x.qty,0))+" تومان";
+  const count=cart.reduce((n,x)=>n+x.qty,0),total=cart.reduce((n,x)=>n+x.price*x.qty,0);
+  $("#cartCount").textContent=fa(count);$("#cartTotal").textContent=money(total);
   const host=$("#cartItems");
-  if(!cart.length){host.innerHTML='<div class="cart-empty"><span>🛒</span>سبد خریدت هنوز خالی است.<br>از بین محصولات، انتخابت را انجام بده.</div>';return}
-  host.innerHTML=cart.map((x,i)=>'<div class="cart-item"><div class="cart-thumb">'+x.symbol+'</div><div><strong>'+x.name+'</strong><small>'+fa(x.qty)+' عدد · '+fa(x.price)+' تومان</small></div><button class="remove-item" data-remove="'+i+'" aria-label="حذف کالا">×</button></div>').join("");
+  if(!cart.length){host.innerHTML='<div class="cart-empty"><span>🛒</span>سبد خریدت هنوز خالی است.<br>از بین محصولات، انتخابت را انجام بده.<br><button class="btn" type="button" data-continue style="margin-top:16px">رفتن به محصولات</button></div>';saveCart();return}
+  host.innerHTML=cart.map((x,i)=>'<div class="cart-item"><div class="cart-thumb">'+x.symbol+'</div><div class="cart-details"><strong>'+x.name+'</strong><small>'+money(x.price)+'</small><div class="qty-control"><button type="button" data-minus="'+i+'" aria-label="کم کردن تعداد">−</button><b>'+fa(x.qty)+'</b><button type="button" data-plus="'+i+'" aria-label="زیاد کردن تعداد">+</button></div></div><button class="remove-item" data-remove="'+i+'" aria-label="حذف کالا">×</button></div>').join('')+'<button type="button" class="clear-cart" id="clearCart">خالی کردن سبد خرید</button>';
+  saveCart();
  }
+ function filterProducts(predicate){let count=0;$$(".product-card").forEach(c=>{const show=predicate(c);c.style.display=show?"":"none";if(show)count++});$("#پرفروش‌ها").scrollIntoView({behavior:"smooth"});return count}
  $$(".add-btn").forEach(btn=>btn.addEventListener("click",()=>{
   const card=btn.closest(".product-card"),name=card.dataset.name,price=Number(card.dataset.price),symbol=card.querySelector(".product-symbol").textContent;
   const found=cart.find(x=>x.name===name);if(found)found.qty++;else cart.push({name,price,symbol,qty:1});
   updateCart();say("محصول به سبد خرید اضافه شد.");
  }));
  $$(".favorite").forEach(btn=>btn.addEventListener("click",()=>{btn.classList.toggle("on");btn.textContent=btn.classList.contains("on")?"♥":"♡";say(btn.classList.contains("on")?"به علاقه‌مندی‌ها اضافه شد.":"از علاقه‌مندی‌ها حذف شد.")}));
- $("#cartItems").addEventListener("click",e=>{const b=e.target.closest("[data-remove]");if(!b)return;cart.splice(Number(b.dataset.remove),1);updateCart();say("محصول از سبد حذف شد.")});
+ $("#cartItems").addEventListener("click",e=>{
+  const plus=e.target.closest("[data-plus]"),minus=e.target.closest("[data-minus]"),remove=e.target.closest("[data-remove]");
+  if(plus){cart[Number(plus.dataset.plus)].qty++;updateCart();return}
+  if(minus){const item=cart[Number(minus.dataset.minus)];item.qty--;if(item.qty<=0)cart.splice(Number(minus.dataset.minus),1);updateCart();return}
+  if(remove){cart.splice(Number(remove.dataset.remove),1);updateCart();say("محصول از سبد حذف شد.");return}
+  if(e.target.closest("#clearCart")){cart=[];updateCart();say("سبد خرید خالی شد.");return}
+  if(e.target.closest("[data-continue]")){closeLayers();$("#پرفروش‌ها").scrollIntoView({behavior:"smooth"})}
+ });
  $("#cartOpen").addEventListener("click",openDrawer);$("#mobileCart").addEventListener("click",openDrawer);$("#cartClose").addEventListener("click",closeLayers);
  $("#menuOpen").addEventListener("click",openMenu);$("#menuClose").addEventListener("click",closeLayers);
  $("#searchOpen").addEventListener("click",openSearch);$("#mobileSearch").addEventListener("click",openSearch);$("#searchClose").addEventListener("click",closeSearch);
  overlay.addEventListener("click",closeLayers);searchPanel.addEventListener("click",e=>{if(e.target===searchPanel)closeSearch()});
  mobileNav.querySelectorAll("a").forEach(a=>a.addEventListener("click",closeLayers));
- $("#searchForm").addEventListener("submit",e=>{e.preventDefault();const q=$("#searchInput").value.trim();closeSearch();if(!q){say("عبارت موردنظر را وارد کن.");return}const cards=$$(".product-card");let count=0;cards.forEach(c=>{const match=(c.dataset.name+" "+c.dataset.category+" "+c.textContent).includes(q);c.style.display=match?"":"none";if(match)count++});document.querySelector("#پرفروش‌ها").scrollIntoView({behavior:"smooth"});say(count?fa(count)+" محصول پیدا شد.":"محصولی با این عبارت پیدا نشد.")});
- $$(".category-card").forEach(a=>a.addEventListener("click",()=>{const category=a.dataset.category;$$(".product-card").forEach(c=>c.style.display=c.dataset.category===category?"":"none");say("نمایش دسته‌ی "+category)}));
- $("#checkoutDemo").addEventListener("click",()=>say(cart.length?"این نسخه پیش‌نمایش است؛ پرداخت واقعی فعال نیست.":"سبد خرید خالی است."));
+ $("#searchForm").addEventListener("submit",e=>{e.preventDefault();const q=$("#searchInput").value.trim();closeSearch();if(!q){say("عبارت موردنظر را وارد کن.");return}const count=filterProducts(c=>(c.dataset.name+" "+c.dataset.category+" "+c.textContent).includes(q));say(count?fa(count)+" محصول پیدا شد.":"محصولی با این عبارت پیدا نشد.")});
+ $$(".category-card").forEach(a=>a.addEventListener("click",()=>{const category=a.dataset.category;const count=filterProducts(c=>c.dataset.category===category);say(count?fa(count)+" محصول در دسته "+category:"در این دسته محصولی نیست")}));
+ $("#checkoutDemo").addEventListener("click",()=>say(cart.length?"این نسخه پیش‌نمایش است؛ پرداخت و ثبت سفارش واقعی فعال نیست.":"سبد خرید خالی است."));
  $("#newsletterForm").addEventListener("submit",e=>{e.preventDefault();say("در نسخه‌ی نمایشی، عضویت ثبت نمی‌شود.");e.target.reset()});
+ document.querySelectorAll('a[href="#پرفروش‌ها"]').forEach(a=>a.addEventListener("click",()=>{setTimeout(()=>filterProducts(()=>true),0)}));
  document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeLayers();closeSearch()}});
- updateCart();
+ loadCart();updateCart();
 })();
 </script>
 </body>
