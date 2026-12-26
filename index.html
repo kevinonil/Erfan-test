@@ -348,7 +348,7 @@ img{display:block;max-width:100%}
      <span class="back-tag">راهنمای محصول</span><div class="back-icon">🥽</div><h3>عینک محافظ کارگاهی</h3>
      <p>برای محافظت از چشم‌ها در برابر گردوغبار، ذرات ریز و پاشش‌های سبک هنگام کارهای کارگاهی و تعمیراتی استفاده می‌شود.</p>
      <ul><li>مناسب کارهای عمومی کارگاهی و تعمیرات</li><li>کمک به کاهش تماس ذرات با چشم</li><li>پیش از استفاده، سالم بودن لنز و تناسب عینک را بررسی کن</li></ul>
-     <span class="back-return">برای برگشت، کارت را به چپ یا راست بکش یا لمس کن ↔</span>
+     <span class="back-return">برای برگشت، کارت را به چپ یا راست بکش یا لمس کن ↔</span><div class="flip-hitbox" aria-hidden="true"></div>
     </div>
    </div>
   </article>
@@ -433,7 +433,7 @@ img{display:block;max-width:100%}
   const found=cart.find(x=>x.name===name);if(found)found.qty++;else cart.push({name,price,symbol,qty:1});
   updateCart();say("محصول به سبد خرید اضافه شد.");
  }));
- $(".favorite").forEach(btn=>btn.addEventListener("click",()=>{btn.classList.toggle("on");btn.textContent=btn.classList.contains("on")?"♥":"♡";say(btn.classList.contains("on")?"به علاقه‌مندی‌ها اضافه شد.":"از علاقه‌مندی‌ها حذف شد.")}));
+ $$(".favorite").forEach(btn=>btn.addEventListener("click",()=>{btn.classList.toggle("on");btn.textContent=btn.classList.contains("on")?"♥":"♡";say(btn.classList.contains("on")?"به علاقه‌مندی‌ها اضافه شد.":"از علاقه‌مندی‌ها حذف شد.")}));
  // چرخش کارت عینک: swipe با Pointer Capture + لمس به‌عنوان راه جایگزین
  const glassesCard=$(".flip-test");
  if(glassesCard){
