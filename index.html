@@ -115,7 +115,11 @@ img{display:block;max-width:100%}
 .flip-test .flip-inner{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr;width:100%;transform-style:preserve-3d;transition:transform .72s cubic-bezier(.2,.75,.2,1);min-height:100%}
 .flip-test.is-flipped .flip-inner{transform:rotateY(180deg)}
 .flip-test .flip-front,.flip-test .flip-back{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;min-width:0}
-.flip-test .flip-front{display:flex;flex-direction:column;background:#fff}
+.flip-test .flip-front{display:flex;flex-direction:column;background:#fff;position:relative}
+/* ناحیه مستقل دریافت لمس؛ حرکت افقی را برای چرخش کارت نگه می‌دارد */
+.flip-test .flip-hitbox{position:absolute;inset:0;z-index:3;background:transparent;border:0;padding:0;margin:0;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.flip-test .favorite,.flip-test .add-btn{position:relative;z-index:4}
+.flip-test .favorite{position:absolute}
 .flip-test .flip-back{transform:rotateY(180deg);background:linear-gradient(145deg,#22221c,#11110f);color:#fff;padding:22px 18px;display:flex;flex-direction:column;justify-content:center;min-height:100%;border-radius:15px;overflow:hidden}
 .flip-test .flip-back:before{content:"";position:absolute;width:190px;height:190px;border:1px solid #f6c90035;border-radius:50%;top:-90px;left:-65px}
 .flip-test .back-tag{color:var(--yellow);font-size:10px;font-weight:900}
@@ -338,7 +342,7 @@ img{display:block;max-width:100%}
    <div class="flip-inner">
     <div class="flip-front">
      <div class="product-visual"><span class="product-label">پرفروش</span><button class="favorite" aria-label="افزودن به علاقه‌مندی‌ها">♡</button><span class="product-symbol">🥽</span></div>
-     <div class="product-info"><div class="product-category">ایمنی و حفاظت</div><div class="product-title">عینک محافظ کارگاهی ضدخش</div><div class="product-rating">★★★★★ <span>۴٫۸ از ۵</span></div><div class="price-line"><strong class="price">۴۸۵٬۰۰۰</strong><span class="currency">تومان</span></div><div class="product-bottom"><span class="stock">● موجود در انبار</span><button class="add-btn">افزودن به سبد</button></div><div class="flip-hint">برای چرخاندن، کارت را به چپ یا راست بکش یا لمس کن ↔</div></div>
+     <div class="product-info"><div class="product-category">ایمنی و حفاظت</div><div class="product-title">عینک محافظ کارگاهی ضدخش</div><div class="product-rating">★★★★★ <span>۴٫۸ از ۵</span></div><div class="price-line"><strong class="price">۴۸۵٬۰۰۰</strong><span class="currency">تومان</span></div><div class="product-bottom"><span class="stock">● موجود در انبار</span><button class="add-btn">افزودن به سبد</button></div><div class="flip-hint">برای چرخاندن، کارت را به چپ یا راست بکش یا لمس کن ↔</div></div><div class="flip-hitbox" aria-hidden="true"></div>
     </div>
     <div class="flip-back" aria-hidden="true">
      <span class="back-tag">راهنمای محصول</span><div class="back-icon">🥽</div><h3>عینک محافظ کارگاهی</h3>
