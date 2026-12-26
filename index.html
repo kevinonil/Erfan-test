@@ -454,7 +454,7 @@ img{display:block;max-width:100%}
   host.innerHTML=cart.map((x,i)=>'<div class="cart-item"><div class="cart-thumb">'+x.symbol+'</div><div class="cart-details"><strong>'+x.name+'</strong><small>'+money(x.price)+'</small><div class="qty-control"><button type="button" data-minus="'+i+'" aria-label="کم کردن تعداد">−</button><b>'+fa(x.qty)+'</b><button type="button" data-plus="'+i+'" aria-label="زیاد کردن تعداد">+</button></div></div><button class="remove-item" data-remove="'+i+'" aria-label="حذف کالا">×</button></div>').join('')+'<button type="button" class="clear-cart" id="clearCart">خالی کردن سبد خرید</button>';
   saveCart();
  }
- function filterProducts(predicate,compact=false){let count=0;$(".product-card").forEach(c=>{const show=predicate(c);c.style.display=show?"":"none";if(show)count++});$(".product-grid").classList.toggle("search-results",compact);$("#پرفروش‌ها").scrollIntoView({behavior:"smooth"});return count}
+ function filterProducts(predicate,compact=false){let count=0;$$(".product-card").forEach(c=>{const show=predicate(c);c.style.display=show?"":"none";if(show)count++});$(".product-grid").classList.toggle("search-results",compact);$("#پرفروش‌ها").scrollIntoView({behavior:"smooth"});return count}
  // محصولات ثبت‌شده از پنل مدیریت (ذخیره فقط در همین مرورگر)
  const categoryLabels={"ایمنی":"ایمنی و حفاظت","نگهداری":"لوازم نگهداری","اندازه‌گیری":"ابزار اندازه‌گیری","کارگاهی":"تجهیزات کارگاهی"};
  function readAdminProducts(){try{const data=JSON.parse(localStorage.getItem("ironclad-admin-products")||"[]");return Array.isArray(data)?data.filter(p=>p&&typeof p.name==="string"&&Number.isFinite(Number(p.price))):[]}catch(e){return []}}
@@ -476,7 +476,7 @@ img{display:block;max-width:100%}
   const add=document.createElement("button");add.className="add-btn";add.type="button";add.textContent="افزودن به سبد";bottom.append(stock,add);
   info.append(cat,title,rating,priceLine,bottom);card.append(visual,info);$("#productGrid").appendChild(card);
  });
- $(".add-btn").forEach(btn=>btn.addEventListener("click",()=>{
+ $$(".add-btn").forEach(btn=>btn.addEventListener("click",()=>{
   const card=btn.closest(".product-card"),name=card.dataset.name,price=Number(card.dataset.price),symbol=card.querySelector(".product-symbol").textContent;
   const found=cart.find(x=>x.name===name);if(found)found.qty++;else cart.push({name,price,symbol,qty:1});
   updateCart();say("محصول به سبد خرید اضافه شد.");
@@ -497,7 +497,7 @@ img{display:block;max-width:100%}
  mobileNav.querySelectorAll("a").forEach(a=>a.addEventListener("click",closeLayers));
  const searchInput=$("#searchInput"),suggestions=$("#searchSuggestions");
  const normalizeSearch=value=>value.toLocaleLowerCase("fa-IR").replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/\s+/g," ").trim();
- function getSearchMatches(query){const q=normalizeSearch(query);if(!q)return[];return $(".product-card").map(card=>({card,name:card.dataset.name||"",category:card.dataset.category||"",title:card.querySelector(".product-title")?.textContent||""})).filter(item=>{const fields=[item.name,item.title,item.category].map(normalizeSearch);return fields.some(value=>value.startsWith(q)||value.split(" ").some(word=>word.startsWith(q))) }).slice(0,8)}
+ function getSearchMatches(query){const q=normalizeSearch(query);if(!q)return[];return $$(".product-card").map(card=>({card,name:card.dataset.name||"",category:card.dataset.category||"",title:card.querySelector(".product-title")?.textContent||""})).filter(item=>{const fields=[item.name,item.title,item.category].map(normalizeSearch);return fields.some(value=>value.startsWith(q)||value.split(" ").some(word=>word.startsWith(q))) }).slice(0,8)}
  function renderSuggestions(){const q=searchInput.value.trim();suggestions.innerHTML="";if(!q){suggestions.innerHTML='<span class="search-hint">برای دیدن پیشنهادها شروع به تایپ کن.</span>';return}const matches=getSearchMatches(q);if(!matches.length){suggestions.innerHTML='<span class="search-empty">محصولی که با «'+q.replace(/[&<>"]/g,"") +'» شروع شود پیدا نشد.</span>';return}matches.forEach(item=>{const button=document.createElement("button");button.type="button";button.className="search-suggestion";const name=document.createElement("span");name.textContent=item.title||item.name;const meta=document.createElement("small");meta.textContent=item.category;button.append(name,meta);button.addEventListener("click",()=>selectSearchResult(item.card));suggestions.appendChild(button)})}
  function selectSearchResult(card){closeSearch();card.scrollIntoView({behavior:"smooth",block:"center"});card.classList.remove("search-focus");void card.offsetWidth;card.classList.add("search-focus");setTimeout(()=>card.classList.remove("search-focus"),1600)}
  searchInput.addEventListener("input",renderSuggestions);
@@ -513,7 +513,7 @@ img{display:block;max-width:100%}
   "متر نواری مقاوم":{title:"متر نواری مقاوم ۵ متری",desc:"ابزار اندازه‌گیری جمع‌وجور برای اندازه‌گیری‌های معمول در خانه، کارگاه و پروژه‌های عمومی.",specs:["طول نوار ۵ متر","بدنه جمع‌وجور و قابل حمل","مناسب اندازه‌گیری‌های روزمره"],note:"دقت اندازه‌گیری و جنس بدنه در این پیش‌نمایش به‌صورت نمونه نمایش داده شده‌اند."},
   "جعبه ابزار چند طبقه":{title:"جعبه ابزار چند طبقه مقاوم",desc:"جعبه‌ای برای مرتب‌سازی و نگهداری ابزارهای دستی و لوازم کوچک؛ بخش‌بندی آن کمک می‌کند وسایل پرکاربرد را منظم‌تر نگه داری.",specs:["چند بخش برای دسته‌بندی ابزار","مناسب نگهداری لوازم کوچک و دستی","طراحی قابل حمل"],note:"ابعاد، جنس و ظرفیت نهایی باید با مشخصات کالای واقعی جایگزین شوند."}
  };
- $(".product-card").forEach(card=>{
+ $$(".product-card").forEach(card=>{
   if(card.querySelector(".product-card-inner"))return;
   const front=document.createElement("div");front.className="product-card-front";
   const inner=document.createElement("div");inner.className="product-card-inner";
