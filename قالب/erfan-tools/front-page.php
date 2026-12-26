@@ -1,0 +1,12 @@
+<?php get_header(); ?><main>
+<section class="hero"><div class="wrap heroin"><div><span class="eyebrow">ابزار درست، شروع حرفه‌ای</span><h1>برای هر کار،<br><span>ابزار مناسبش</span> رو پیدا کن.</h1><p>از ابزارهای دستی و برقی تا تجهیزات کارگاهی؛ انتخاب‌های کاربردی برای حرفه‌ای‌ها و کسانی که تازه شروع می‌کنند.</p><a class="btn" href="#products">مشاهده محصولات ←</a><a class="btn alt" href="#categories">دسته‌بندی‌ها</a></div><div class="gear">⚙</div></div></section>
+<section class="benefits"><div class="wrap benefitrow"><div class="benefit">🚚 ارسال سفارش‌ها</div><div class="benefit">🛠 ابزار کاربردی</div><div class="benefit">✓ انتخاب آسان</div><div class="benefit">☎ پشتیبانی مشتریان</div></div></section>
+<section class="section" id="products"><div class="wrap"><div class="sectionhead"><div><small>SELECTED TOOLS</small><h2>محصولات پرفروش</h2></div></div><div class="products">
+<article class="product"><div class="visual">🔧</div><div class="info"><small>ابزار دستی</small><h3>مجموعه ابزار کاربردی کارگاهی</h3><div class="price">۲,۴۵۰,۰۰۰ تومان</div><a href="#categories">مشاهده محصول</a></div></article>
+<article class="product"><div class="visual">🛠️</div><div class="info"><small>ابزار برقی</small><h3>دریل چکشی مناسب کارگاه</h3><div class="price">۴,۸۹۰,۰۰۰ تومان</div><a href="#categories">مشاهده محصول</a></div></article>
+<article class="product"><div class="visual">🧰</div><div class="info"><small>جعبه و نگهداری</small><h3>جعبه ابزار چندمنظوره</h3><div class="price">۱,۷۵۰,۰۰۰ تومان</div><a href="#categories">مشاهده محصول</a></div></article>
+<article class="product"><div class="visual">📏</div><div class="info"><small>اندازه‌گیری</small><h3>متر دستی مقاوم ۵ متری</h3><div class="price">۳۹۰,۰۰۰ تومان</div><a href="#categories">مشاهده محصول</a></div></article>
+</div></div></section>
+<section class="section" id="categories"><div class="wrap"><div class="sectionhead"><div><small>SHOP BY CATEGORY</small><h2>دسته‌بندی محصولات</h2></div></div><div class="categories"><a class="category" href="#products"><b>🔩</b>ابزار دستی</a><a class="category" href="#products"><b>⚡</b>ابزار برقی</a><a class="category" href="#products"><b>🧰</b>تجهیزات کارگاهی</a><a class="category" href="#products"><b>📐</b>اندازه‌گیری</a></div></div></section>
+<section class="starter" id="starter"><div class="wrap starterin"><div><h2>تازه می‌خوای شروع کنی؟</h2><p>پک‌های شروع مخصوص مکانیکی، نجاری، برق‌کاری و کارهای فنی رو یک‌جا ببین.</p></div><a class="btn" href="#products">دیدن پک‌های شروع ←</a></div></section>
+</main><?php get_footer(); ?>
