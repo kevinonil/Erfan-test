@@ -1,6 +1,44 @@
 <!doctype html>
 <html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#151512"><title>ثبت سفارش آزمایشی | Erfan Tools</title><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><style>
-:root{--y:#f6c900;--d:#151512;--p:#f4f3ee;--line:#e4e2d9}*{box-sizing:border-box}body{margin:0;background:var(--p);font-family:Vazirmatn,Tahoma,sans-serif;color:#222}.wrap{width:min(760px,calc(100% - 30px));margin:auto}header{background:var(--d);color:white}.head{height:68px;display:flex;align-items:center;justify-content:space-between}.head a{color:inherit;text-decoration:none}.brand{font-size:20px;color:var(--y)!important;font-weight:900}main{padding:30px 0 60px}.notice{background:#fff2b0;border:1px solid #e8d77c;border-radius:12px;padding:13px;font-size:12px;line-height:2}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:16px}label{display:block;font-size:12px;font-weight:800;margin:12px 0 5px}input,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;font:inherit;font-size:13px}textarea{min-height:80px}.total{font-weight:900;font-size:21px;margin:18px 0}.btn{width:100%;border:0;background:var(--y);padding:14px;border-radius:10px;font:inherit;font-weight:900;cursor:pointer}.result{text-align:center;padding:22px;display:none}.result.show{display:block}.result b{font-size:20px}.back{display:block;margin-top:12px;color:#705b00;text-align:center;font-size:12px}
-</style></head><body><header><div class="wrap head"><a class="brand" href="index.html">ERFAN TOOLS ⚒</a><a href="cart.html">بازگشت به سبد</a></div></header><main class="wrap"><h1>ثبت سفارش</h1><div class="notice"><b>حالت آزمایشی:</b> این سایت فروشگاه نمایشی است. پرداخت بانکی و ارسال واقعی وجود ندارد. اطلاعات کارت بانکی وارد نکن.</div><section class="panel" id="formPanel"><form id="form"><label for="name">نام نمایشی</label><input id="name" required placeholder="نام شما"><label for="phone">شماره تماس آزمایشی</label><input id="phone" required inputmode="numeric" placeholder="مثلاً 09120000000"><label for="address">نشانی نمایشی</label><textarea id="address" required placeholder="نشانی نمونه"></textarea><div class="total" id="total"></div><button class="btn">ثبت سفارش آزمایشی</button></form></section><section class="panel result" id="result"><b>سفارش آزمایشی ثبت شد ✓</b><p>این فقط یک تأیید نمایشی است و هیچ پرداخت یا سفارشی در دنیای واقعی انجام نشده است.</p><a class="back" href="index.html">بازگشت به فروشگاه</a></section></main><script>
-let cart=[];try{cart=JSON.parse(localStorage.getItem("ironclad-demo-cart")||"[]")}catch(e){}const total=cart.reduce((n,x)=>n+x.price*x.qty,0);document.querySelector("#total").textContent="مبلغ نمایشی: "+new Intl.NumberFormat("fa-IR").format(total)+" تومان";document.querySelector("#form").addEventListener("submit",e=>{e.preventDefault();if(!cart.length){alert("سبد خرید خالی است.");location.href="products.html";return}document.querySelector("#formPanel").style.display="none";document.querySelector("#result").classList.add("show");localStorage.removeItem("ironclad-demo-cart")});
+:root{--y:#f6c900;--d:#151512;--p:#f4f3ee;--line:#e4e2d9}*{box-sizing:border-box}body{margin:0;background:var(--p);font-family:Vazirmatn,Tahoma,sans-serif;color:#222}.wrap{width:min(760px,calc(100% - 30px));margin:auto}header{background:var(--d);color:white}.head{height:68px;display:flex;align-items:center;justify-content:space-between}.head a{color:inherit;text-decoration:none}.brand{font-size:20px;color:var(--y)!important;font-weight:900}main{padding:30px 0 60px}.notice{background:#fff2b0;border:1px solid #e8d77c;border-radius:12px;padding:13px;font-size:12px;line-height:2}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:16px}label{display:block;font-size:12px;font-weight:800;margin:12px 0 5px}input,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;font:inherit;font-size:13px}textarea{min-height:80px}.total{font-weight:900;font-size:21px;margin:18px 0}.btn{width:100%;border:0;background:var(--y);padding:14px;border-radius:10px;font:inherit;font-weight:900;cursor:pointer}.result{text-align:center;padding:22px;display:none}.result.show{display:block}.result b{font-size:20px}.back{display:block;margin-top:12px;color:#705b00;text-align:center;font-size:12px}.postal-row{display:flex;gap:8px;align-items:stretch}.postal-row input{min-width:0;flex:1;direction:ltr;text-align:right}.check-postal{border:0;border-radius:9px;background:#24241f;color:#fff;padding:0 15px;font:inherit;font-size:12px;font-weight:800;white-space:nowrap;cursor:pointer}.postal-status{font-size:11px;line-height:1.9;margin:7px 2px 0;min-height:22px}.postal-status.ok{color:#27734c}.postal-status.bad{color:#b64035}.postal-help{font-size:10px;color:#777;line-height:1.9;margin:5px 2px}.postal-help a{color:#705b00;font-weight:800}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}@media(max-width:430px){.postal-row{flex-direction:column}.check-postal{padding:11px}}
+</style></head><body><header><div class="wrap head"><a class="brand" href="index.html">ERFAN TOOLS ⚒</a><a href="cart.html">بازگشت به سبد</a></div></header><main class="wrap"><h1>ثبت سفارش</h1><div class="notice"><b>حالت آزمایشی:</b> این سایت فروشگاه نمایشی است. پرداخت بانکی و ارسال واقعی وجود ندارد. اطلاعات کارت بانکی وارد نکن.</div><section class="panel" id="formPanel"><form id="form"><label for="name">نام نمایشی</label><input id="name" required placeholder="نام شما"><label for="phone">شماره تماس آزمایشی</label><input id="phone" required inputmode="numeric" placeholder="مثلاً 09120000000"><label for="postalCode">کد پستی (۱۰ رقم)</label><div class="postal-row"><input id="postalCode" required inputmode="numeric" autocomplete="postal-code" maxlength="10" placeholder="مثلاً ۱۲۳۴۵۶۷۸۹۰"><button class="check-postal" type="button" id="checkPostal">بررسی کد پستی</button></div><div class="postal-status" id="postalStatus" role="status" aria-live="polite"></div><p class="postal-help">در این نسخه فقط تعداد و قالب ۱۰ رقمی بررسی می‌شود؛ استعلام زنده از پایگاه شرکت پست فعال نیست. <a href="https://gnaf.post.ir" target="_blank" rel="noopener noreferrer">سامانه رسمی GNAF پست</a></p><label for="address">نشانی نمایشی</label><textarea id="address" required placeholder="استان، شهر، خیابان، پلاک و واحد"></textarea><div class="total" id="total"></div><button class="btn" id="submitOrder" disabled>ثبت سفارش آزمایشی</button></form></section><section class="panel result" id="result"><b>سفارش آزمایشی ثبت شد ✓</b><p>این فقط یک تأیید نمایشی است و هیچ پرداخت یا سفارشی در دنیای واقعی انجام نشده است.</p><a class="back" href="index.html">بازگشت به فروشگاه</a></section></main><script>
+let cart=[];try{cart=JSON.parse(localStorage.getItem("ironclad-demo-cart")||"[]")}catch(e){}
+const total=cart.reduce((n,x)=>n+x.price*x.qty,0);
+document.querySelector("#total").textContent="مبلغ نمایشی: "+new Intl.NumberFormat("fa-IR").format(total)+" تومان";
+const postalInput=document.querySelector("#postalCode");
+const postalStatus=document.querySelector("#postalStatus");
+const checkPostal=document.querySelector("#checkPostal");
+const submitOrder=document.querySelector("#submitOrder");
+let postalFormatChecked=false;
+function toEnglishDigits(value){return value.replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d))}
+checkPostal.addEventListener("click",()=>{
+ const code=toEnglishDigits(postalInput.value).replace(/[\\s-]/g,"");
+ postalInput.value=code;
+ postalFormatChecked=false;
+ submitOrder.disabled=true;
+ postalStatus.className="postal-status";
+ if(!/^\\d{10}$/.test(code)){
+  postalStatus.textContent="کد پستی باید دقیقاً ۱۰ رقم باشد. لطفاً عدد را بررسی کن.";
+  postalStatus.classList.add("bad");
+  return;
+ }
+ postalFormatChecked=true;
+ submitOrder.disabled=false;
+ postalStatus.textContent="قالب کد پستی درست است (۱۰ رقم). توجه: نشانی این کد از سامانه پست استعلام نشده است.";
+ postalStatus.classList.add("ok");
+});
+postalInput.addEventListener("input",()=>{
+ postalFormatChecked=false;
+ submitOrder.disabled=true;
+ postalStatus.textContent="پس از وارد کردن کد، روی «بررسی کد پستی» بزن.";
+ postalStatus.className="postal-status";
+});
+document.querySelector("#form").addEventListener("submit",e=>{
+ e.preventDefault();
+ if(!cart.length){alert("سبد خرید خالی است.");location.href="products.html";return}
+ if(!postalFormatChecked){postalStatus.textContent="ابتدا قالب کد پستی را بررسی کن.";postalStatus.className="postal-status bad";return}
+ document.querySelector("#formPanel").style.display="none";
+ document.querySelector("#result").classList.add("show");
+ localStorage.removeItem("ironclad-demo-cart");
+});
 </script></body></html>
