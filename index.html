@@ -551,10 +551,10 @@ img{display:block;max-width:100%}
   info.append(cat,title,rating,priceLine,bottom);card.append(visual,info);$("#productGrid").appendChild(card);
  });
  // انتخاب شغل و نمایش کیت شروع مرتبط
- $(".job-tab").forEach(tab=>tab.addEventListener("click",()=>{
+ $$(".job-tab").forEach(tab=>tab.addEventListener("click",()=>{
   const job=tab.dataset.job;
-  $(".job-tab").forEach(item=>{const active=item===tab;item.classList.toggle("active",active);item.setAttribute("aria-selected",String(active))});
-  $(".job-panel").forEach(panel=>{const active=panel.id==="job-"+job;panel.classList.toggle("active",active);panel.hidden=!active});
+  $$(".job-tab").forEach(item=>{const active=item===tab;item.classList.toggle("active",active);item.setAttribute("aria-selected",String(active))});
+  $$(".job-panel").forEach(panel=>{const active=panel.id==="job-"+job;panel.classList.toggle("active",active);panel.hidden=!active});
  }));
  $(".add-btn").forEach(btn=>btn.addEventListener("click",()=>{
   const card=btn.closest(".product-card"),name=card.dataset.name,price=Number(card.dataset.price),symbol=card.querySelector(".product-symbol").textContent;
