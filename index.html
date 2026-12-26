@@ -550,7 +550,7 @@ img{display:block;max-width:100%}
   add.addEventListener("click",e=>{e.stopPropagation();const mainAdd=front.querySelector(".add-btn");mainAdd.click()});
  });
 
- const brandTabs=$(".brand-tab"),brandPanels=$(".brand-panel");
+ const brandTabs=$$(".brand-tab"),brandPanels=$$(".brand-panel");
  brandTabs.forEach(tab=>tab.addEventListener("click",()=>{
   const selected=tab.dataset.brandTab;
   brandTabs.forEach(item=>{const active=item===tab;item.classList.toggle("active",active);item.setAttribute("aria-selected",active?"true":"false")});
