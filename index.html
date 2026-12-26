@@ -424,7 +424,7 @@ img{display:block;max-width:100%}
  <div><h4>دسترسی سریع</h4><a href="#خانه">صفحه اصلی</a><a href="#دسته‌بندی‌ها">دسته‌بندی کالاها</a><a href="#پرفروش‌ها">محصولات پرفروش</a><a href="#درباره">درباره فروشگاه</a></div>
  <div><h4>راهنمای خرید</h4><a href="#تماس">روش‌های ارسال</a><a href="#تماس">شرایط بازگشت کالا</a><a href="#تماس">پرسش‌های متداول</a><a href="#تماس">پیگیری سفارش</a></div>
  <div><h4>ارتباط با ما</h4><p>تهران، خیابان نمونه، پلاک ۱۲</p><p dir="ltr">۰۲۱-۸۸۸۸۰۰۰۰</p><p>نشانی ایمیل پشتیبانی در نسخه نهایی درج می‌شود.</p></div>
-</div><div class="footer-bottom"><span>© تمامی حقوق این پیش‌نمایش محفوظ است.</span><span>این صفحه نسخه‌ی نمایشی طراحی فروشگاه است.</span></div></div></footer>
+</div><div class="footer-bottom"><span>© تمامی حقوق این پیش‌نمایش محفوظ است.</span><a href="admin.html" style="color:#f6c900;font-weight:900">⚙ پنل مدیریت</a><span>این صفحه نسخه‌ی نمایشی طراحی فروشگاه است.</span></div></div></footer>
 <nav class="mobile-bottom" aria-label="دسترسی سریع موبایل"><a class="active" href="#خانه"><span>⌂</span>خانه</a><a href="#دسته‌بندی‌ها"><span>▦</span>دسته‌ها</a><button id="mobileSearch"><span>⌕</span>جست‌وجو</button><button id="mobileCart"><span>▱</span>سبد خرید</button></nav>
 <div class="overlay" id="overlay"></div>
 <aside class="drawer" id="cartDrawer" aria-label="سبد خرید"><div class="drawer-head"><strong>سبد خرید شما</strong><button class="close-btn" id="cartClose" aria-label="بستن">×</button></div><div class="drawer-body" id="cartItems"><div class="cart-empty"><span>🛒</span>سبد خریدت هنوز خالی است.<br>از بین محصولات، انتخابت را انجام بده.</div></div><div class="drawer-foot"><div class="total-line"><span>جمع کل</span><span id="cartTotal">۰ تومان</span></div><button class="btn" id="checkoutDemo">ادامه فرایند خرید</button></div></aside>
@@ -455,7 +455,28 @@ img{display:block;max-width:100%}
   saveCart();
  }
  function filterProducts(predicate,compact=false){let count=0;$(".product-card").forEach(c=>{const show=predicate(c);c.style.display=show?"":"none";if(show)count++});$(".product-grid").classList.toggle("search-results",compact);$("#پرفروش‌ها").scrollIntoView({behavior:"smooth"});return count}
- $$(".add-btn").forEach(btn=>btn.addEventListener("click",()=>{
+ // محصولات ثبت‌شده از پنل مدیریت (ذخیره فقط در همین مرورگر)
+ const categoryLabels={"ایمنی":"ایمنی و حفاظت","نگهداری":"لوازم نگهداری","اندازه‌گیری":"ابزار اندازه‌گیری","کارگاهی":"تجهیزات کارگاهی"};
+ function readAdminProducts(){try{const data=JSON.parse(localStorage.getItem("ironclad-admin-products")||"[]");return Array.isArray(data)?data.filter(p=>p&&typeof p.name==="string"&&Number.isFinite(Number(p.price))):[]}catch(e){return []}}
+ readAdminProducts().forEach(p=>{
+  const card=document.createElement("article");card.className="product-card";card.dataset.name=p.name;card.dataset.category=p.category||"کارگاهی";card.dataset.price=String(Number(p.price));
+  const visual=document.createElement("div");visual.className="product-visual";
+  const label=document.createElement("span");label.className="product-label";label.textContent="محصول جدید";
+  const favorite=document.createElement("button");favorite.className="favorite";favorite.type="button";favorite.setAttribute("aria-label","افزودن به علاقه‌مندی‌ها");favorite.textContent="♡";
+  const symbol=document.createElement("span");symbol.className="product-symbol";symbol.textContent=p.symbol||"🛠️";visual.append(label,favorite,symbol);
+  const info=document.createElement("div");info.className="product-info";
+  const cat=document.createElement("div");cat.className="product-category";cat.textContent=categoryLabels[p.category]||"محصول افزوده‌شده";
+  const title=document.createElement("div");title.className="product-title";title.textContent=p.name;
+  const rating=document.createElement("div");rating.className="product-rating";rating.textContent="محصول ثبت‌شده توسط مدیریت";
+  const priceLine=document.createElement("div");priceLine.className="price-line";
+  const price=document.createElement("strong");price.className="price";price.textContent=fa(Number(p.price));
+  const currency=document.createElement("span");currency.className="currency";currency.textContent="تومان";priceLine.append(price,currency);
+  const bottom=document.createElement("div");bottom.className="product-bottom";
+  const stock=document.createElement("span");stock.className="stock";stock.textContent="● ثبت‌شده در فروشگاه";
+  const add=document.createElement("button");add.className="add-btn";add.type="button";add.textContent="افزودن به سبد";bottom.append(stock,add);
+  info.append(cat,title,rating,priceLine,bottom);card.append(visual,info);$("#productGrid").appendChild(card);
+ });
+ $(".add-btn").forEach(btn=>btn.addEventListener("click",()=>{
   const card=btn.closest(".product-card"),name=card.dataset.name,price=Number(card.dataset.price),symbol=card.querySelector(".product-symbol").textContent;
   const found=cart.find(x=>x.name===name);if(found)found.qty++;else cart.push({name,price,symbol,qty:1});
   updateCart();say("محصول به سبد خرید اضافه شد.");
