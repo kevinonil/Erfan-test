@@ -377,7 +377,7 @@ img{display:block;max-width:100%}
  $$(".category-card").forEach(a=>a.addEventListener("click",()=>{const category=a.dataset.category;const count=filterProducts(c=>c.dataset.category===category);say(count?fa(count)+" محصول در دسته "+category:"در این دسته محصولی نیست")}));
  $("#checkoutDemo").addEventListener("click",()=>say(cart.length?"این نسخه پیش‌نمایش است؛ پرداخت و ثبت سفارش واقعی فعال نیست.":"سبد خرید خالی است."));
  $("#newsletterForm").addEventListener("submit",e=>{e.preventDefault();say("در نسخه‌ی نمایشی، عضویت ثبت نمی‌شود.");e.target.reset()});
- document.querySelectorAll('a[href="#پرفروش‌ها"]').forEach(a=>a.addEventListener("click",()=>{setTimeout(()=>filterProducts(()=>true),0)}));
+ document.querySelectorAll('a[href="#پرفروش‌ها"]:not(.category-card)').forEach(a=>a.addEventListener("click",()=>{setTimeout(()=>filterProducts(()=>true),0)}));
  document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeLayers();closeSearch()}});
  loadCart();updateCart();
 })();
