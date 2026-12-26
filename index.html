@@ -558,7 +558,7 @@ img{display:block;max-width:100%}
   $$(".job-tab").forEach(item=>{const active=item===tab;item.classList.toggle("active",active);item.setAttribute("aria-selected",String(active))});
   $$(".job-panel").forEach(panel=>{const active=panel.id==="job-"+job;panel.classList.toggle("active",active);panel.hidden=!active});
  }));
- $(".add-btn").forEach(btn=>btn.addEventListener("click",()=>{
+ $$(".add-btn").forEach(btn=>btn.addEventListener("click",()=>{
   const card=btn.closest(".product-card"),name=card.dataset.name,price=Number(card.dataset.price),symbol=card.querySelector(".product-symbol").textContent;
   const found=cart.find(x=>x.name===name);if(found)found.qty++;else cart.push({name,price,symbol,qty:1});
   updateCart();say("محصول به سبد خرید اضافه شد.");
