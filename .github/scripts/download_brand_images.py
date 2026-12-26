@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Cache locally hosted product photos for the GitHub Pages brand catalogue."""
+"""Download Iranian-store product images into the repository for GitHub Pages."""
 from html.parser import HTMLParser
+from io import BytesIO
 from pathlib import Path
-from urllib.parse import urljoin, urlparse, quote\nfrom io import BytesIO\nfrom PIL import Image
+from urllib.parse import urljoin, quote
 from urllib.request import Request, urlopen
-import mimetypes, re, sys
+import sys
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
 DEST = ROOT / "images" / "brands"
@@ -23,68 +25,83 @@ ASSETS = [
     ("dewalt-tstak-bag.jpg", "https://dewaltsara.com/product/کیف-tstak-دیوالت/"),
     ("dewalt-tstak-box.jpg", "https://dewaltsara.com/product/جعبه-ابزار-tstak-دیوالت-مدل-dwst83346-1/"),
     ("dewalt-backpack.jpg", "https://dewaltsara.com/product/کوله-پشتی-ابزار-دیوالت-مدل-dwst60122-1/"),
-    ("ronix-rh9152.jpg", "https://abzargram.com/shop/ronix-rh-9152/"),
-    ("ronix-rh9173.jpg", "https://abzargram.com/shop/ronix-rh-9173/"),
-    ("ronix-rh9125.jpg", "https://abzargram.com/shop/ronix-rh-9125/"),
+    ("ronix-rh9152.jpg", "https://mirzebel.com/product/جعبه-ابزار-پلاستیکی-14-اینچ-سری-ایرانر/"),
+    ("ronix-rh9170.jpg", "https://mirzebel.com/product/جعبه-ابزار-رونیکس-مدل-rh-9170/"),
+    ("ronix-rh9151.jpg", "https://www.kifabzar.com/product/ronix-rh9151-plastic-tool-box/"),
     ("ronix-rh9128.jpg", "https://dkstatics-public.digikala.com/digikala-products/303103cc0890e807b4c222b7e7a022f0270900bc_1606304300.jpg?x-oss-process=image%2Fresize%2Cm_lfit%2Ch_800%2Cw_800%2Fquality%2Cq_90"),
 ]
 
-class Images(HTMLParser):
+class ImageCandidates(HTMLParser):
     def __init__(self):
         super().__init__()
-        self.candidates=[]
+        self.urls = []
     def handle_starttag(self, tag, attrs):
-        a=dict(attrs)
-        if tag=="meta" and (a.get("property")=="og:image" or a.get("name")=="twitter:image"):
-            if a.get("content"): self.candidates.append(a["content"])
-        if tag=="img":
-            for k in ("data-large_image","data-src","data-lazy-src","src"):
-                if a.get(k) and not a[k].startswith("data:"):
-                    self.candidates.append(a[k])
-            if a.get("srcset"):
-                self.candidates.append(a["srcset"].split(",")[-1].strip().split(" ")[0])
+        attrs = dict(attrs)
+        if tag == "meta" and (attrs.get("property") == "og:image" or attrs.get("name") == "twitter:image"):
+            if attrs.get("content"):
+                self.urls.append(attrs["content"])
+        if tag == "img":
+            for key in ("data-large_image", "data-src", "data-lazy-src", "src"):
+                value = attrs.get(key)
+                if value and not value.startswith("data:"):
+                    self.urls.append(value)
+            if attrs.get("srcset"):
+                self.urls.append(attrs["srcset"].split(",")[-1].strip().split(" ")[0])
 
-def get(url):
-    url=quote(url,safe=":/?&=%")\n    req=Request(url,headers={"User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131 Safari/537.36","Accept":"text/html,image/avif,image/webp,image/apng,image/*,*/*;q=0.8"})
-    with urlopen(req,timeout=35) as r:
-        return r.read(),r.headers.get("Content-Type",""),r.geturl()
+def fetch(url):
+    # Quote Persian path characters before constructing the HTTP request.
+    url = quote(url, safe=":/?&=%")
+    request = Request(url, headers={
+        "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131 Safari/537.36",
+        "Accept": "text/html,image/avif,image/webp,image/apng,image/*,*/*;q=0.8",
+    })
+    with urlopen(request, timeout=30) as response:
+        return response.read(), response.headers.get("Content-Type", ""), response.geturl()
+
+def to_jpeg(name, data, source):
+    if len(data) < 4000:
+        raise RuntimeError("response too small")
+    try:
+        image = Image.open(BytesIO(data)).convert("RGB")
+        target = DEST / name
+        image.save(target, "JPEG", quality=91, optimize=True)
+    except Exception as error:
+        raise RuntimeError("image decode failed: " + str(error))
+    print("OK", target.relative_to(ROOT), target.stat().st_size, source)
 
 def download(name, source):
-    data,ctype,final=get(source)
-    if "text/html" in ctype or data[:20].lstrip().lower().startswith((b"<!doctype",b"<html")):
-        parser=Images();parser.feed(data.decode("utf-8","ignore"))
-        candidates=[]
-        for c in parser.candidates:
-            u=urljoin(final,c)
-            if u not in candidates and not u.startswith("data:"): candidates.append(u)
-        image=None
-        for u in candidates:
+    data, content_type, final_url = fetch(source)
+    if "text/html" in content_type or data[:30].lstrip().lower().startswith((b"<!doctype", b"<html")):
+        parser = ImageCandidates()
+        parser.feed(data.decode("utf-8", "ignore"))
+        candidates = []
+        for candidate in parser.urls:
+            candidate = urljoin(final_url, candidate)
+            if candidate not in candidates and not candidate.startswith("data:"):
+                candidates.append(candidate)
+        found = None
+        for candidate in candidates:
             try:
-                raw,mime,_=get(u)
-                if mime.startswith("image/") and len(raw)>4000:
-                    image=(raw,mime,u);break
+                raw, mime, resolved = fetch(candidate)
+                if len(raw) > 4000:
+                    Image.open(BytesIO(raw)).verify()
+                    found = (raw, resolved)
+                    break
             except Exception:
                 continue
-        if not image: raise RuntimeError("no usable product image found in "+source)
-        data,ctype,final=image
-    if len(data)<4000:
-        raise RuntimeError("image response too small: "+source+" ("+str(len(data))+" bytes)")
-    try:
-        picture=Image.open(BytesIO(data)).convert("RGB")
-        target=DEST/name
-        picture.save(target,"JPEG",quality=91,optimize=True)
-    except Exception as e:
-        raise RuntimeError("could not decode image from "+source+": "+str(e))
-    print("OK",target.relative_to(ROOT),target.stat().st_size,final)
-    return target.name
+        if not found:
+            raise RuntimeError("no usable product image found at " + source)
+        data, final_url = found
+    to_jpeg(name, data, final_url)
 
-failures=[]
-for name,source in ASSETS:
-    try: download(name,source)
-    except Exception as e:
-        failures.append((name,str(e)))
-        print("FAILED",name,repr(e),file=sys.stderr)
+failures = []
+for filename, source in ASSETS:
+    try:
+        download(filename, source)
+    except Exception as error:
+        failures.append((filename, str(error)))
+        print("FAILED", filename, repr(error), file=sys.stderr)
+
 if failures:
-    print("Image download failures:",failures,file=sys.stderr)
-    # Do not silently deploy broken images. Fail this run so the source can be corrected.
+    print("Image download failures:", failures, file=sys.stderr)
     raise SystemExit(1)
