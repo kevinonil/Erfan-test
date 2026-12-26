@@ -1,11 +1,20 @@
 name: Deploy static storefront to GitHub Pages
 
-# Keep each deployment on a fresh workflow run; retrying a failed deploy job can leave duplicate Pages artifacts.
 # Publish the approved Erfan Tools demo from main.
 on:
   push:
     branches: [main, test-erfan-tools-2026-12-26]
+    # Documentation-only changes do not need a site deployment.
+    paths-ignore:
+      - 'README.md'
+      - '**/*.md'
   workflow_dispatch:
+    inputs:
+      refresh_brand_images:
+        description: 'Refresh product photos from their source websites'
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -25,7 +34,11 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Cache Iranian product photos
+
+      # Product photos are already committed in images/brands.
+      # Refresh them only when manually requested, never on every site edit.
+      - name: Refresh cached Iranian product photos
+        if: github.event_name == 'workflow_dispatch' && inputs.refresh_brand_images
         run: |
           python3 -m pip install --quiet Pillow
           python3 .github/scripts/download_brand_images.py
@@ -33,15 +46,18 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add images/brands
           if ! git diff --cached --quiet; then
-            git commit -m "Cache Iranian product images for brand catalogue"
+            git commit -m "Refresh cached Iranian product images"
             git push
           fi
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
+
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
         with:
           path: .
+
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
