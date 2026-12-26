@@ -259,24 +259,23 @@ img{display:block;max-width:100%}
 .clear-cart{width:100%;margin-top:16px;border:1px solid #d8d5c9;border-radius:9px;background:#fff;padding:10px;color:#a33b32;font:inherit;font-size:11px;font-weight:800}
 .clear-cart:hover{background:#fff1ef;border-color:#c66}
 
-/* کارت محصول سه‌بعدی - چیدمان هم‌پوشان با ارتفاع طبیعی */
-.product-card{perspective:1200px;cursor:pointer;isolation:isolate}
-.product-card-inner{position:relative;display:grid;grid-template-areas:"face";transform-style:preserve-3d;transition:transform .72s cubic-bezier(.2,.72,.2,1);min-width:0}
+/* کارت محصول سه‌بعدی */
+.product-card{perspective:1200px;cursor:pointer}
+.product-card-inner{position:relative;height:100%;transform-style:preserve-3d;transition:transform .72s cubic-bezier(.2,.72,.2,1)}
 .product-card.is-flipped .product-card-inner{transform:rotateY(180deg)}
-.product-card-front,.product-card-back{grid-area:face;min-width:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.product-card-front{position:relative}
-.product-card-back{position:relative;display:flex;flex-direction:column;justify-content:flex-start;gap:12px;padding:17px;background:linear-gradient(145deg,#22221d,#11110f);color:#fff;border:1px solid #49452d;border-radius:inherit;transform:rotateY(180deg);overflow-y:auto;overflow-x:hidden;min-height:100%}
+.product-card-front{height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.product-card-back{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:17px;background:linear-gradient(145deg,#22221d,#11110f);color:#fff;border:1px solid #49452d;border-radius:inherit;transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:auto}
 .product-card-back h3{font-size:15px;line-height:1.7;margin:0;color:var(--yellow)}
 .product-card-back p{font-size:11px;line-height:2;color:#d0cfc7;margin:0}
 .product-card-back .detail-kicker{font-size:9px;color:#c5a400;font-weight:900}
 .product-card-back ul{padding:0 17px 0 0;margin:0;color:#e3e1d7;font-size:10px;line-height:2}
 .product-card-back li{padding-right:2px}
-.product-card-back .back-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:6px}
-.product-card-back .back-price{font-size:14px;color:var(--yellow);font-weight:900;white-space:nowrap}
-.product-card-back button{border:1px solid var(--yellow);background:var(--yellow);color:#171711;border-radius:8px;padding:8px 11px;font-size:10px;font-weight:900;white-space:nowrap}
+.product-card-back .back-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
+.product-card-back .back-price{font-size:14px;color:var(--yellow);font-weight:900}
+.product-card-back button{border:1px solid var(--yellow);background:var(--yellow);color:#171711;border-radius:8px;padding:8px 11px;font-size:10px;font-weight:900}
 .flip-hint{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:8px;color:#8b887c;font-size:9px}
 .product-card-back .back-close{background:transparent;color:#fff;border-color:#ffffff45}
-@media(max-width:640px){.product-card-back{padding:12px;gap:8px}.product-card-back h3{font-size:12px}.product-card-back p{font-size:10px;line-height:1.8}.product-card-back ul{font-size:9px;line-height:1.8}.product-card-back .back-actions{flex-wrap:wrap}.product-card-back .back-actions button{padding:7px 8px;font-size:9px}}
+@media(max-width:640px){.product-card-back{padding:12px;gap:8px}.product-card-back h3{font-size:12px}.product-card-back p{font-size:10px;line-height:1.8}.product-card-back ul{font-size:9px;line-height:1.8}.product-card-back .back-actions button{padding:7px 8px;font-size:9px}}
 @media(prefers-reduced-motion:reduce){.product-card-inner{transition:none}}
 </style>
 </head>
@@ -406,7 +405,7 @@ img{display:block;max-width:100%}
   "متر نواری مقاوم":{title:"متر نواری مقاوم ۵ متری",desc:"ابزار اندازه‌گیری جمع‌وجور برای اندازه‌گیری‌های معمول در خانه، کارگاه و پروژه‌های عمومی.",specs:["طول نوار ۵ متر","بدنه جمع‌وجور و قابل حمل","مناسب اندازه‌گیری‌های روزمره"],note:"دقت اندازه‌گیری و جنس بدنه در این پیش‌نمایش به‌صورت نمونه نمایش داده شده‌اند."},
   "جعبه ابزار چند طبقه":{title:"جعبه ابزار چند طبقه مقاوم",desc:"جعبه‌ای برای مرتب‌سازی و نگهداری ابزارهای دستی و لوازم کوچک؛ بخش‌بندی آن کمک می‌کند وسایل پرکاربرد را منظم‌تر نگه داری.",specs:["چند بخش برای دسته‌بندی ابزار","مناسب نگهداری لوازم کوچک و دستی","طراحی قابل حمل"],note:"ابعاد، جنس و ظرفیت نهایی باید با مشخصات کالای واقعی جایگزین شوند."}
  };
- $$(".product-card").forEach(card=>{
+ $(".product-card").forEach(card=>{
   if(card.querySelector(".product-card-inner"))return;
   const front=document.createElement("div");front.className="product-card-front";
   const inner=document.createElement("div");inner.className="product-card-inner";
