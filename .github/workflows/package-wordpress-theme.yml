@@ -1,0 +1,23 @@
+name: Package Erfan Tools WordPress Theme
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'قالب/**'
+      - '.github/workflows/package-wordpress-theme.yml'
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build theme ZIP
+        run: |
+          cd قالب
+          zip -r ../erfan-tools.zip erfan-tools
+      - uses: actions/upload-artifact@v4
+        with:
+          name: erfan-tools-wordpress-theme
+          path: erfan-tools.zip
+          retention-days: 30
