@@ -109,6 +109,25 @@ img{display:block;max-width:100%}
 .stock{font-size:10px;color:var(--green);font-weight:700}
 .add-btn{border:0;border-radius:8px;background:#171713;color:#fff;padding:8px 11px;font-size:10px;font-weight:800}
 .add-btn:hover{background:var(--yellow);color:#111}
+
+/* کارت آزمایشی چرخشی؛ فقط عینک محافظ در صفحه اصلی */
+.flip-test{perspective:1200px;cursor:pointer;outline-offset:4px}
+.flip-test .flip-inner{display:grid;transform-style:preserve-3d;transition:transform .72s cubic-bezier(.2,.75,.2,1);min-height:100%}
+.flip-test.is-flipped .flip-inner{transform:rotateY(180deg)}
+.flip-test .flip-front,.flip-test .flip-back{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;min-width:0}
+.flip-test .flip-front{display:flex;flex-direction:column;background:#fff}
+.flip-test .flip-back{transform:rotateY(180deg);background:linear-gradient(145deg,#22221c,#11110f);color:#fff;padding:22px 18px;display:flex;flex-direction:column;justify-content:center;min-height:100%;border-radius:15px;overflow:hidden}
+.flip-test .flip-back:before{content:"";position:absolute;width:190px;height:190px;border:1px solid #f6c90035;border-radius:50%;top:-90px;left:-65px}
+.flip-test .back-tag{color:var(--yellow);font-size:10px;font-weight:900}
+.flip-test .back-icon{font-size:43px;margin:12px 0 2px}
+.flip-test .flip-back h3{font-size:17px;margin:4px 0 8px;color:#fff}
+.flip-test .flip-back p{font-size:11px;line-height:2;color:#deddd5;margin:0 0 10px}
+.flip-test .flip-back ul{padding-right:17px;margin:0;color:#c5c4bc;font-size:10px;line-height:2.1}
+.flip-test .back-return{color:var(--yellow);font-size:10px;font-weight:800;margin-top:15px}
+.flip-test .flip-hint{text-align:center;color:#8a887f;font-size:9px;margin-top:8px}
+.flip-test.is-flipped .flip-front{pointer-events:none}
+@media(max-width:640px){.flip-test .flip-back{padding:15px 12px}.flip-test .back-icon{font-size:34px;margin:8px 0 0}.flip-test .flip-back h3{font-size:14px}.flip-test .flip-back p{font-size:10px;line-height:1.85}.flip-test .flip-back ul{font-size:9px;line-height:1.9}.flip-test .back-return{font-size:9px;margin-top:9px}}
+
 .promo{display:grid;grid-template-columns:1.1fr .9fr;background:var(--yellow);border-radius:20px;overflow:hidden;min-height:280px}
 .promo-copy{padding:38px;display:flex;flex-direction:column;align-items:start;justify-content:center}
 .promo-copy small{font-weight:900;font-size:11px}
@@ -315,7 +334,20 @@ img{display:block;max-width:100%}
 <section class="section product-section" id="پرفروش‌ها"><div class="container">
  <div class="section-head"><div><span class="section-kicker">انتخاب کاربران</span><h2>محصولات پرفروش</h2></div><p>چند انتخاب محبوب برای شروع؛ قیمت‌ها و مشخصات در این پیش‌نمایش نمونه هستند.</p></div>
  <div class="product-grid" id="productGrid">
-  <article class="product-card" data-name="عینک محافظ کار" data-category="ایمنی" data-price="485000"><div class="product-visual"><span class="product-label">پرفروش</span><button class="favorite" aria-label="افزودن به علاقه‌مندی‌ها">♡</button><span class="product-symbol">🥽</span></div><div class="product-info"><div class="product-category">ایمنی و حفاظت</div><div class="product-title">عینک محافظ کارگاهی ضدخش</div><div class="product-rating">★★★★★ <span>۴٫۸ از ۵</span></div><div class="price-line"><strong class="price">۴۸۵٬۰۰۰</strong><span class="currency">تومان</span></div><div class="product-bottom"><span class="stock">● موجود در انبار</span><button class="add-btn">افزودن به سبد</button></div></div></article>
+  <article class="product-card flip-test" data-name="عینک محافظ کار" data-category="ایمنی" data-price="485000" tabindex="0" role="button" aria-label="نمایش توضیحات عینک محافظ کار">
+   <div class="flip-inner">
+    <div class="flip-front">
+     <div class="product-visual"><span class="product-label">پرفروش</span><button class="favorite" aria-label="افزودن به علاقه‌مندی‌ها">♡</button><span class="product-symbol">🥽</span></div>
+     <div class="product-info"><div class="product-category">ایمنی و حفاظت</div><div class="product-title">عینک محافظ کارگاهی ضدخش</div><div class="product-rating">★★★★★ <span>۴٫۸ از ۵</span></div><div class="price-line"><strong class="price">۴۸۵٬۰۰۰</strong><span class="currency">تومان</span></div><div class="product-bottom"><span class="stock">● موجود در انبار</span><button class="add-btn">افزودن به سبد</button></div><div class="flip-hint">برای دیدن کاربرد محصول، کارت را لمس کن ↻</div></div>
+    </div>
+    <div class="flip-back" aria-hidden="true">
+     <span class="back-tag">راهنمای محصول</span><div class="back-icon">🥽</div><h3>عینک محافظ کارگاهی</h3>
+     <p>برای محافظت از چشم‌ها در برابر گردوغبار، ذرات ریز و پاشش‌های سبک هنگام کارهای کارگاهی و تعمیراتی استفاده می‌شود.</p>
+     <ul><li>مناسب کارهای عمومی کارگاهی و تعمیرات</li><li>کمک به کاهش تماس ذرات با چشم</li><li>پیش از استفاده، سالم بودن لنز و تناسب عینک را بررسی کن</li></ul>
+     <span class="back-return">برای برگشت، دوباره کارت را لمس کن ↻</span>
+    </div>
+   </div>
+  </article>
   <article class="product-card" data-name="دستکش کار چندمنظوره" data-category="نگهداری" data-price="390000"><div class="product-visual"><span class="product-label">پیشنهاد ویژه</span><button class="favorite" aria-label="افزودن به علاقه‌مندی‌ها">♡</button><span class="product-symbol">🧤</span></div><div class="product-info"><div class="product-category">لوازم نگهداری</div><div class="product-title">دستکش کار چندمنظوره دو جفتی</div><div class="product-rating">★★★★★ <span>۴٫۷ از ۵</span></div><div class="price-line"><strong class="price">۳۹۰٬۰۰۰</strong><span class="currency">تومان</span></div><div class="product-bottom"><span class="stock">● موجود در انبار</span><button class="add-btn">افزودن به سبد</button></div></div></article>
   <article class="product-card" data-name="متر نواری مقاوم" data-category="اندازه‌گیری" data-price="275000"><div class="product-visual"><span class="product-label">جدید</span><button class="favorite" aria-label="افزودن به علاقه‌مندی‌ها">♡</button><span class="product-symbol">📐</span></div><div class="product-info"><div class="product-category">ابزار اندازه‌گیری</div><div class="product-title">متر نواری مقاوم ۵ متری</div><div class="product-rating">★★★★☆ <span>۴٫۵ از ۵</span></div><div class="price-line"><strong class="price">۲۷۵٬۰۰۰</strong><span class="currency">تومان</span></div><div class="product-bottom"><span class="stock">● موجود در انبار</span><button class="add-btn">افزودن به سبد</button></div></div></article>
   <article class="product-card" data-name="جعبه ابزار چند طبقه" data-category="کارگاهی" data-price="1290000"><div class="product-visual"><span class="product-label">کاربردی</span><button class="favorite" aria-label="افزودن به علاقه‌مندی‌ها">♡</button><span class="product-symbol">🧰</span></div><div class="product-info"><div class="product-category">تجهیزات کارگاهی</div><div class="product-title">جعبه ابزار چند طبقه مقاوم</div><div class="product-rating">★★★★★ <span>۴٫۹ از ۵</span></div><div class="price-line"><strong class="price">۱٬۲۹۰٬۰۰۰</strong><span class="currency">تومان</span></div><div class="product-bottom"><span class="stock">● موجود در انبار</span><button class="add-btn">افزودن به سبد</button></div></div></article>
@@ -397,7 +429,15 @@ img{display:block;max-width:100%}
   const found=cart.find(x=>x.name===name);if(found)found.qty++;else cart.push({name,price,symbol,qty:1});
   updateCart();say("محصول به سبد خرید اضافه شد.");
  }));
- $$(".favorite").forEach(btn=>btn.addEventListener("click",()=>{btn.classList.toggle("on");btn.textContent=btn.classList.contains("on")?"♥":"♡";say(btn.classList.contains("on")?"به علاقه‌مندی‌ها اضافه شد.":"از علاقه‌مندی‌ها حذف شد.")}));
+ $(".favorite").forEach(btn=>btn.addEventListener("click",()=>{btn.classList.toggle("on");btn.textContent=btn.classList.contains("on")?"♥":"♡";say(btn.classList.contains("on")?"به علاقه‌مندی‌ها اضافه شد.":"از علاقه‌مندی‌ها حذف شد.")}));
+ // آزمایش چرخش فقط برای کارت عینک؛ لمس مجدد آن را به رو برمی‌گرداند.
+ const glassesCard=$(".flip-test");
+ if(glassesCard){
+  const toggleGlasses=()=>{glassesCard.classList.toggle("is-flipped");glassesCard.querySelector(".flip-back").setAttribute("aria-hidden",String(!glassesCard.classList.contains("is-flipped")))};
+  glassesCard.addEventListener("click",e=>{if(e.target.closest("button"))return;toggleGlasses()});
+  glassesCard.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&!e.target.closest("button")){e.preventDefault();toggleGlasses()}});
+ }
+
  $("#cartItems").addEventListener("click",e=>{
   const plus=e.target.closest("[data-plus]"),minus=e.target.closest("[data-minus]"),remove=e.target.closest("[data-remove]");
   if(plus){cart[Number(plus.dataset.plus)].qty++;updateCart();return}
