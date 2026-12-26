@@ -53,14 +53,14 @@ const money=n=>new Intl.NumberFormat("fa-IR").format(n);
 const escapeHtml=value=>String(value).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/\x27/g,"&#39;");
 const grid=document.querySelector("#productGrid");
 if(!current.length){grid.innerHTML='<div class="empty"><strong>این دسته‌بندی پیدا نشد</strong>از صفحه اصلی یکی از دسته‌بندی‌ها را انتخاب کن.<br><a href="index.html" style="display:inline-block;margin-top:12px;color:#806900;font-weight:900">بازگشت به فروشگاه ←</a></div>'}
-else{grid.innerHTML=current.map(p=>'<article class="card"><div class="visual"><span class="tag">'+p.tag+'</span><span class="symbol">'+p.symbol+'</span></div><div class="info"><div class="category">'+p.categoryName+'</div><div class="name">'+escapeHtml(p.title)+'</div><div class="rating">★★★★★ <span>'+p.rating+'</span></div><div class="price-line"><strong class="price">'+money(p.price)+'</strong><span class="currency">تومان</span></div><div class="bottom"><span class="stock">● موجود در انبار</span><button class="add" type="button" data-product="'+p.category+'">افزودن به سبد</button></div></div></article>').join("")}
+else{grid.innerHTML=current.map((p,index)=>'<article class="card"><div class="visual"><span class="tag">'+p.tag+'</span><span class="symbol">'+p.symbol+'</span></div><div class="info"><div class="category">'+p.categoryName+'</div><div class="name">'+escapeHtml(p.title)+'</div><div class="rating">★★★★★ <span>'+p.rating+'</span></div><div class="price-line"><strong class="price">'+money(p.price)+'</strong><span class="currency">تومان</span></div><div class="bottom"><span class="stock">● موجود در انبار</span><button class="add" type="button" data-product-index="'+index+'">افزودن به سبد</button></div></div></article>').join("")}
 let cart=[];try{const saved=JSON.parse(localStorage.getItem("ironclad-demo-cart")||"[]");if(Array.isArray(saved))cart=saved}catch(e){}
 const count=()=>cart.reduce((n,x)=>n+(Number(x.qty)||0),0);
 const update=()=>document.querySelector("#cartCount").textContent=new Intl.NumberFormat("fa-IR").format(count());
 update();
 const toast=document.querySelector("#toast");let timer;
 function say(msg){toast.textContent=msg;toast.classList.add("show");clearTimeout(timer);timer=setTimeout(()=>toast.classList.remove("show"),2200)}
-grid.addEventListener("click",e=>{const btn=e.target.closest("[data-product]");if(!btn)return;const p=current.find(x=>x.category===btn.dataset.product);if(!p)return;const found=cart.find(x=>x.name===p.name);if(found)found.qty++;else cart.push({name:p.name,price:p.price,symbol:p.symbol,qty:1});try{localStorage.setItem("ironclad-demo-cart",JSON.stringify(cart))}catch(e){}update();say("محصول به سبد خرید اضافه شد.")});
+grid.addEventListener("click",e=>{const btn=e.target.closest("[data-product]");if(!btn)return;const p=current[Number(btn.dataset.productIndex)];if(!p)return;const found=cart.find(x=>x.name===p.name);if(found)found.qty++;else cart.push({name:p.name,price:p.price,symbol:p.symbol,qty:1});try{localStorage.setItem("ironclad-demo-cart",JSON.stringify(cart))}catch(e){}update();say("محصول به سبد خرید اضافه شد.")});
 document.querySelector("#cartButton").addEventListener("click",()=>say("تعداد کالاهای سبد خرید: "+new Intl.NumberFormat("fa-IR").format(count())+" · برای مدیریت سبد به صفحه اصلی برگرد."));
 })();
 </script>
